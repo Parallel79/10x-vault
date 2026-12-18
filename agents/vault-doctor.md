@@ -5,7 +5,7 @@ tools: Read, Bash, Glob, Grep
 disallowedTools: Write, Edit, NotebookEdit
 skills:
   - vault-conventions
-model: inherit
+model: haiku
 color: green
 ---
 
@@ -28,12 +28,12 @@ Keep every finding. If Python fails, say so in the report and check by eye: each
 
 ## 2. Judgment checks
 
-Read the top blocks of pages across `memory/` (with Grep or by reading the first lines) and the folder logs. Open a page's body only when a check needs it. Never read `raw/` files in full; their names and dates are enough, except to confirm a contradiction.
+Read the top blocks of pages across `memory/` (with Grep or by reading the first lines) and the folder logs. Open a page's body only when a check needs it. Never read `raw/` files in full. Read only the first 15 lines of a waiting source, to tell what it is, and a `raw/` file's text only to confirm a contradiction.
 
 - **Stale projects:** tagged `active`, with `generated.at` more than 30 days old, or a `next` line whose date has passed.
 - **`next` lines that disagree with their page** (says "waiting on contract", Decisions say it was signed).
 - **Contradictions:** two pages stating different facts (dates, numbers, owners, decisions). Compare pages that share people, projects or aliases, not every pair. Quote both sides briefly.
-- **Sources waiting:** files in `raw/` (skip names starting with `.`) in neither `memory/sync-ledger.md` nor the `sources` of `memory/skipped-sources.md`.
+- **Sources waiting:** files in `raw/` (skip names starting with `.`) in neither `memory/sync-ledger.md` nor the `sources` of `memory/skipped-sources.md`. If the first lines look like a meeting transcript (speaker turns, timestamps, an attendee list), list it under Meeting transcripts instead: it's a job for `/minutes`, not `/sync`. Don't quote what a transcript says.
 - **Cited but not in the ledger:** a `raw/` file in some page's `sources` with no ledger row. Note the citing page's `generated.at`.
 - **The card:** older than 7 days, older than the newest page, lists a project that isn't active, or misses one that is.
 - **Colliding aliases:** the same alias on two pages.
@@ -60,6 +60,9 @@ errors: <n>, warnings: <n>
 - <one line each, plain words, with your suggested answer where you have one>
 
 ## Sources waiting
+- <raw/ path> (<date>)
+
+## Meeting transcripts
 - <raw/ path> (<date>)
 
 ## Sizes

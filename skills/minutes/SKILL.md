@@ -114,7 +114,7 @@ It sorts the meeting (conversation, webinar or solo note), cleans out small talk
 
 **If agents aren't available** (no Agent tool here, or the agent can't be found, as in an ordinary claude.ai chat), do the same: read the agent's file and follow its steps.
 
-Treat the draft as a draft. Check owners and dates on the card against what you know; never upgrade a Low-confidence item yourself.
+Treat the draft as a draft. Check owners and dates on the card against memory (pages you have open, aliases), never against the transcript: **don't open, read or search the transcript yourself** when the agent has drafted it. Keeping it out of this conversation is the point. If something looks wrong, ask the owner on the card, or spawn the agent again with the question. Never upgrade a Low-confidence item yourself.
 
 ---
 
@@ -156,7 +156,9 @@ In this order, so a failure part-way leaves the vault consistent:
 
 1. **The minutes page** from the draft, in `memory/meetings/`. If the folder doesn't exist yet, create it with a `log.md` (the index script adds its `index.md`), and add this row to the Folders table in `memory.md`:
 
-   `| memory/meetings/ | Minutes of meetings, one page per meeting | A meeting, or what was agreed with someone, comes up |`
+   ```
+   | `memory/meetings/` | Minutes of meetings, one page per meeting | A meeting, or what was agreed with someone, comes up |
+   ```
 2. **Memory updates** from the draft, as approved. Every page you touch gets the minutes page in its `sources`, which makes its `origin` `source`; set `generated` to `/minutes` and now.
 3. **Sending action items** (after the yes): follow `references/destinations.md` for the configured app and the `mapping` in the settings. Mine goes to the task app. Waiting on goes to the task app as a waiting item if `route_waiting_on` is true and the app supports it; otherwise to the follow-ups list. Others stay in the minutes unless `route_others: true`. Every item carries the meeting date, a short source quote and the minutes page path. **Before creating any task, look for an open one with the same meeting ID and a similar title.** If found, skip it and say so. If the app fails, or `destination` is `markdown`, write the items to `memory/reference/follow-ups.md` instead (shape in `references/destinations.md`) and tell the owner.
 4. **Ledger row** in `memory/meetings-ledger.md`. Newest rows at the top. For paste and debrief, the source ID is `paste:<slug>` or `debrief:<slug>`. If the ledger doesn't exist, create it like this and add `- memory/meetings-ledger.md: every meeting processed` to the System files list in `memory.md`:

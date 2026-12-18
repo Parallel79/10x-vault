@@ -47,7 +47,7 @@ Apply the doctor's safe fixes, plus these, without asking, and list them in the 
   `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_index.py" --vault "<vault>"`
 - **Rebuild the card** with the shared procedure, `generated.by: "/health-check"`:
   `${CLAUDE_PLUGIN_ROOT}/skills/vault-conventions/references/card.md`
-- **Create `memory/sync-ledger.md`** if it's missing, and add missing rows for `raw/` files that pages already cite (time: the citing page's `generated.at`).
+- **Add missing ledger rows** for `raw/` files that pages already cite (time: the citing page's `generated.at`). Create `memory/sync-ledger.md` only when there's a row to add, in the shape `compiling.md` in `vault-conventions` gives.
 - **Add a ledger row** for a minutes page that has a `source_id` but no row.
 - **Fill a missing `generated`** with `by: owner` and the file's modified time, when everything else on the page is fine.
 - **Add a missing `type`** where the folder makes it obvious (`projects/` → project, ledgers and the card → system).
@@ -77,6 +77,7 @@ Short and plain. No rule names or file jargon; say what it means.
 > - <Project> hasn't moved since <date>. Still active, or archive it?
 > - <Page A> says the launch is March 3; <Page B> says March 10. Which is right?
 > - 4 files in raw/ haven't been filed yet. Run /sync?
+> - 1 file in raw/ looks like a meeting transcript. Run /minutes on it?
 > - 2 meetings last week have no minutes: <titles>. Run /minutes?
 > - <Page> is missing a next line. Suggest: "<proposed line>". OK to write it?
 > - <n> pages have problems I can't fix safely: <one line each, plain words>.

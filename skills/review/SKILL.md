@@ -88,7 +88,9 @@ Write what the review changed, so the owner doesn't need `/save` afterwards.
 
 1. **The record:** `memory/reviews/YYYY-MM-DD-weekly-review.md`. If `memory/reviews/` doesn't exist, create it with a `log.md`, and add this row to the Folders table in `memory.md`:
 
-   `| memory/reviews/ | One short record per weekly review: priority, intentions, patterns | A review, last week's intentions, or a pattern over time comes up |`
+   ```
+   | `memory/reviews/` | One short record per weekly review: priority, intentions, patterns | A review, last week's intentions, or a pattern over time comes up |
+   ```
 
    The page:
 

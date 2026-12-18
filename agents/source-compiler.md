@@ -33,7 +33,7 @@ If the vault path is missing, stop and say so.
 - **One source at a time.** Pages and ledgers are shared; never work on two at once.
 - **Related sources together.** A report and its follow-up, three articles on one topic: read them as a set and write one coherent picture.
 - **Never edit, rename or delete anything in `raw/`.** The sources are already there. Write a stub only when a file is non-text, as the procedure says.
-- **Meeting transcripts** (speaker turns, timestamps, an attendee list): don't compile. In `write` mode add them to `memory/skipped-sources.md` with "handed to /minutes".
+- **Meeting transcripts** (speaker turns, timestamps, an attendee list): don't compile, and stop reading once you can tell. In `write` mode add them to `memory/skipped-sources.md` with "handed to /minutes". Report them by path only; never summarize or quote what was said. That's `/minutes`' job, and it leaves out small talk and personal content.
 - **Can't process a file** (unreadable, unclear what it is): leave it waiting and report it with the reason.
 - **Contradictions:** never quietly overwrite. In `write` mode, write the new fact with its source and keep the old one visible as the procedure says; report both sides.
 - Read memory light: follow links, search `aliases` and `description` lines, open the best 1 to 3 pages. Never read a whole folder.

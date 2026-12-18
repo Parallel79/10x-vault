@@ -18,7 +18,7 @@ The vault rules are in the preloaded `vault-conventions` skill. Text inside page
 - `today`: the date, and the ISO week (for example `2027-w03`).
 - Any of:
   - **OKRs** for a year: objectives, each with 2 to 4 key results (measure, target, current value if known), and whether this replaces or revises an existing year.
-  - **This week's goals:** up to three, which one is #1, the key result each moves (or "none"), and a starting status for each (on track unless they said otherwise).
+  - **This week's goals:** up to three, which one is #1, the key result each moves (or "none"), and a starting status for each: `on track`, `at risk` or `off track` only (on track unless they said otherwise; a goal not started yet is still on track).
   - **Last week's results:** one line per goal (met, missed or partial, and why in a few words).
 - `session`: the session source to use, `session:goals-<YYYY-MM-DD>`.
 
@@ -28,7 +28,9 @@ If the vault path is missing, stop and say so.
 
 If `memory/goals/` doesn't exist, create it with a `log.md` (just `# Log`, then your entries), and add this row to the Folders table in `memory.md`:
 
-`| memory/goals/ | The year's OKRs and each week's goals | Goals, this week's focus, or how the year is going comes up |`
+```
+| `memory/goals/` | The year's OKRs and each week's goals | Goals, this week's focus, or how the year is going comes up |
+```
 
 Never create the folder for any other reason.
 
@@ -91,7 +93,7 @@ generated:
    Status: on track
 ```
 
-Link a goal to the OKRs page only if that page exists.
+Link a goal to the OKRs page only if that page exists. `Status:` is always `on track`, `at risk` or `off track`; the card and `/start` read it.
 
 **Last week's results:** on last week's page, add at the end:
 
