@@ -14,11 +14,12 @@ Be systematic and honest. Report problems plainly, and keep what you fixed apart
 Load the `vault-conventions` skill with the Skill tool. Read `memory.md`.
 
 - **`layout: "3.0"`**: go on to Step 2.
-- **`layout: "2.2"`**: an AI Chief of Staff vault. The upgrade to 3.0 is described in `references/upgrade-3.0.md`; follow what it says.
-- **No `layout`**: an older AI Chief of Staff vault (pre-2.0 or 2.0). Offer the next step from `references/upgrade-older.md`, and run it only on a yes.
-- **A 10x Brain bundle** (`raw/`, `memory/`, a bundle-wide `memory/index.md` or a `.github/brain/` folder): the import is described in `references/upgrade-3.0.md`; follow what it says.
+- **`layout: "2.2"`** (an AI Chief of Staff vault), or **a 10x Brain bundle** (`memory.md` says `type: bundle`, or there's a `.github/brain/` folder): offer the upgrade to 3.0. Follow `references/upgrade-3.0.md`, with these two commands. The first writes nothing; run the second only after the owner says yes:
+  `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_migrate.py" --vault "<vault>" --plan --json`
+  `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_migrate.py" --vault "<vault>" --apply --answers "<answers file>" --json`
+- **No `layout`**: an older AI Chief of Staff vault (pre-2.0 or 2.0). Offer the next step from `references/upgrade-older.md`, and run it only on a yes. When it reaches 2.2, offer the upgrade to 3.0 as above.
 
-For any older vault, you can still report obvious problems by reading it as `references/older-layouts.md` (in `vault-conventions`) describes. Don't run the scripts on it; they only understand 3.0.
+If the owner says no to an upgrade, you can still report obvious problems by reading the vault as `references/older-layouts.md` (in `vault-conventions`) describes. Don't run the other scripts on it; they only understand 3.0.
 
 ## Step 2 — Diagnose (the vault-doctor agent)
 
@@ -106,4 +107,5 @@ Then rebuild the indexes, rebuild the card, run the checker on what you changed,
 - Contradictions are surfaced, never resolved by you.
 - Archive, don't delete. Never touch `raw/`.
 - Indexes and the card are rebuilt freely; the pages are the truth.
+- Upgrades: plan first (it writes nothing), ask, make a way back, then apply. Nothing is deleted.
 - A clean report is a valid result.
