@@ -45,7 +45,7 @@ Onboarding/setup, `start`, `save`, `recenter` stay skills: they need the live co
 The full history of `pifpof/parallel79-cos` (all branches and tags) was pushed into a new private repo, `Parallel79/10x-vault`, which is `origin` for `repo/`. The public `pifpof/parallel79-cos` is left untouched as `upstream` and is deprecated later as planned. 10x Brain's pieces are ported in.
 **Why:** keeps the history, sits next to 10x Brain and 10x Wiki in the Parallel79 org, and keeps work in progress private until release. Install command: `/plugin marketplace add Parallel79/10x-vault`. Whether to make the repo public at release is open: see `07`.
 
-### D11 — `origin` describes how knowledge entered · Proposed · 2026-12-18
+### D11 — `origin` describes how knowledge entered · Decided · 2026-12-18
 Values: `source` (compiled from `raw/` or a meeting), `conversation` (from a session), `derived` (synthesized only from other memory pages; every `sources` entry must then be a `memory/` path). Which skill wrote it is already in `generated.by`.
 10x Brain used skill names (`sync`, `save`, `query`); this generalizes them so new skills don't add new values. Migration maps sync → source, save → conversation, query → derived.
 
@@ -57,3 +57,11 @@ Turning a meeting into memory and action items is useful with or without a perso
 
 ### D14 — Deterministic index rebuild · Proposed · 2026-12-18
 Port 10x Brain's index builder as a local script. Folder `index.md` files are rebuilt from frontmatter by the script, not hand-written by the model. Logs stay model-written, because each line says what changed and why.
+
+### D15 — Checker and index scripts: Python, stdlib only · Decided · 2026-12-18
+`vault_check` and `vault_index` are Python 3 with no third-party packages. A small built-in frontmatter parser replaces PyYAML.
+**Why:** works on a stock Mac with nothing to install, and keeps the port and its tests close to 10x Brain's originals.
+
+### D16 — Public at release · Decided · 2026-12-18
+`Parallel79/10x-vault` stays private during development and is made public when 1.0 is released, so `/plugin marketplace add Parallel79/10x-vault` works for anyone.
+**Why:** installing from a private repo only works for people with access.

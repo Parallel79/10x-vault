@@ -75,7 +75,7 @@ next: "Beta with three customers. Next: pricing decision by Jan 15."
 | `title` | Yes | Text. Quote it if it looks like a number or date. |
 | `description` | Yes | One sentence, 200 characters or fewer. Folder indexes are built from it. |
 | `tags` | No | List. Common: active, archived, blocked, decision, person, project, reference, system. |
-| `origin` | Yes, except `type: system` | `source`, `conversation` or `derived` (D11, proposed). With `derived`, every source must be a `memory/` path. |
+| `origin` | Yes, except `type: system` | `source`, `conversation` or `derived` (D11). With `derived`, every source must be a `memory/` path. |
 | `sources` | Yes, except `type: system` | At least one `- resource:` entry: a `raw/` path, a `memory/` path, `session:YYYY-MM-DD`, or an `https://` URL (for example an artifact). Never `index.md` or `log.md`. |
 | `generated` | Yes | `by`: the skill (`/save`, `/sync`, …) or `owner` for a hand edit. `at`: ISO 8601 with offset. |
 | `aliases` | No | List of text: how the user might refer to it. |
@@ -165,4 +165,4 @@ The user may add their own sections outside the markers; skills never touch thos
 
 - `vault_check` (port of `brain_check.py`): validates every page against the table above, links, filenames, `raw/` immutability (when Git is on), `raw/` size, index/log shape, card size, router size. Errors vs warnings as in 10x Brain. Run by `health-check`, and by write skills on the pages they touched.
 - `vault_index` (port of `brain_index.py`): rebuilds every folder `index.md` and the folder list in `memory/index.md` from frontmatter.
-- Language: see `07-open-questions.md` (Python stdlib-only vs Node).
+- Language: Python 3, standard library only (D15).
