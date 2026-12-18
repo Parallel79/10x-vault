@@ -13,6 +13,8 @@ In Claude Code:
 /plugin install 10x-vault@parallel79
 ```
 
+Already have AI Chief of Staff installed? You have the `parallel79` marketplace already, so run `/plugin marketplace update parallel79` instead of the `add` line, then the `install` line.
+
 In the Claude desktop app (Cowork), add the marketplace `Parallel79/10x-vault` under Customize → Plugins, then install 10xVault.
 
 You'll need Python 3.9 or later on your computer (macOS and most Linux systems have it). The plugin uses it to check your memory and keep its lists up to date. Git is optional; see "History and undo" below.
@@ -85,7 +87,7 @@ Run `/health-check` every week or two. It checks every page, rebuilds the lists 
 
 ## Coming from AI Chief of Staff or 10x Brain
 
-Install 10xVault, open your existing folder, and run `/health-check`. It shows what will change and asks before doing anything:
+Install 10xVault (if you have AI Chief of Staff, see the note under Install), open your existing folder, and run `/health-check`. It shows what will change and asks before doing anything:
 
 - **AI Chief of Staff vaults** (any version) are brought up to date step by step. Your sources, minutes, reviews and goals move into the new layout, and your Chief of Staff instructions and your own notes come across as they were.
 - **10x Brain bundles**: clone the bundle to a folder first. It becomes your own vault; the shared bundle online isn't touched.
