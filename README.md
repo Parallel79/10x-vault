@@ -22,7 +22,7 @@ You'll need Python 3.9 or later on your computer (macOS and most Linux systems h
 ## Your first ten minutes
 
 1. Make an empty folder for your memory, and open it in Claude.
-2. Type `/setup`. It creates the folder's layout, then asks a few short questions: who you are, what you're working on, how your week goes, who matters. Answer in your own words. You can stop at any point and pick up later.
+2. Type `/setup`. It creates the folder's layout, then asks three short questions about the memory: what it's for, how you'll use it, and any rules for what's kept in it. Answer in your own words. You can stop at any point and pick up later.
 3. When it's done, type `/start` at the beginning of each conversation from then on.
 
 ## The one habit
@@ -45,7 +45,7 @@ While you talk, everything is live but temporary. When you say `/save` (or "save
 | `/undo-change` | Puts things back the way they were before a change (needs history, see below) |
 | `/git-setup` | Optional: keeps a history of every change on your computer |
 | `/goals` | Optional: the year's targets and each week's goals |
-| `/persona-setup` | Optional: gives your assistant a role, a name and a way of working with you |
+| `/persona-setup` | Optional: gives your assistant a role and a name, then it gets to know you |
 | `/recenter` | With an assistant: brings it back in character if it starts to sound generic |
 
 You don't have to remember the names. Saying "save this", "what do we know about the website relaunch?" or "write up my call with Sam" works too.
@@ -58,7 +58,7 @@ your-vault/
   memory.md     the map: what each folder holds
   raw/          sources exactly as they arrived; never changed
   memory/       what's been learned, one page per topic
-    profile/    about you: priorities, people, how you work
+    profile/    about you, once an assistant has got to know you
     projects/   one page per project
     library/    reference knowledge and captured sources
     meetings/   minutes, once you use /minutes
@@ -71,7 +71,7 @@ Two rules keep it trustworthy. Sources in `raw/` are never edited, so you can al
 
 ## An assistant on top
 
-`/persona-setup` asks six short questions and gives your assistant a role, a name, a tone and a way of working. Pick the Chief of Staff, or describe your own: a coach, a general counsel, a sales partner. It adds `/recenter`, which brings it back in character if it starts to sound generic. You can change or remove it any time, and your memory stays as it is.
+`/persona-setup` gives your assistant a role and a name. Pick the Chief of Staff, or describe your own: a coach, a general counsel, a sales partner. Then the assistant gets to know you, in its own voice: who you are, what you want help with, what matters to you, how you like to work. It asks what that role needs, one question at a time. It adds `/recenter`, which brings it back in character if it starts to sound generic. You can change or remove it any time, and your memory stays as it is.
 
 ## Meetings
 

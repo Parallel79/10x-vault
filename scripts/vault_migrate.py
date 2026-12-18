@@ -1119,8 +1119,10 @@ class Vault:
         # CLAUDE.md and router
         schema = (SCHEMA / "CLAUDE.md").read_text(encoding="utf-8")
         if description:
-            schema = schema.replace("It is plain Markdown on their computer. Nothing is sent anywhere.",
-                                    f"It is plain Markdown on their computer. Nothing is sent anywhere.\n\nWhat it holds: {title}. {description}", 1)
+            schema = re.sub(r"(<!-- 10x-vault:vault:start -->\n## This vault\n\n).*?(\n<!-- 10x-vault:vault:end -->)",
+                            lambda m: f"{m.group(1)}What it's for: {title}. {description}\n\n"
+                                      f"Rules for what's kept here: none yet. (Imported from 10x Brain.){m.group(2)}",
+                            schema, count=1, flags=re.S)
         self.p("CLAUDE.md").write_text(schema, encoding="utf-8")
         self.write_router(plan["review"], "none", self.git,
                           extra_system=["- `memory/reference/brain-history.md`: the bundle's history from 10x Brain"])

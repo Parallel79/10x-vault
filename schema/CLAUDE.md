@@ -4,17 +4,23 @@
 
 This folder is a knowledge vault. It remembers what the owner tells you, what you read for them, and what was decided, so they never have to explain it twice. It is plain Markdown on their computer. Nothing is sent anywhere.
 
+<!-- 10x-vault:vault:start -->
+## This vault
+
+Not described yet. `/setup` asks the owner what this memory is for, how they use it, and any rules for what's kept here, and writes them in this section.
+<!-- 10x-vault:vault:end -->
+
 ---
 
 ## The vault
 
 ```
-CLAUDE.md      this file: how the vault works, plus an optional persona section
+CLAUDE.md      this file: how the vault works, what this vault is for, and an optional persona section
 memory.md      the map: what each folder holds, and the vault's settings
 raw/           sources exactly as they arrived; never edited
 memory/        what you've learned, one page per topic
   _state.md    the card: what matters right now
-  profile/     about the owner
+  profile/     about the owner, written when an assistant persona gets to know them
   projects/    one page per project or initiative
   library/     reference knowledge and captured sources
   reference/   settings the skills use

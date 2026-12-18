@@ -38,7 +38,7 @@ Read the top blocks of pages across `memory/` (with Grep or by reading the first
 - **The card:** older than 7 days, older than the newest page, lists a project that isn't active, or misses one that is.
 - **Colliding aliases:** the same alias on two pages.
 - **Missing pages:** a person, project or topic named on several pages with no page of its own; names with a page that aren't linked (a handful, not every case).
-- **Sizes:** `memory.md` (limit 6 KB), the starting set (`memory.md`, `memory/_state.md`, `memory/profile/about.md`, `memory/profile/priorities.md`; well over 12 KB is a problem), any profile page over 2 KB.
+- **Sizes:** `memory.md` (limit 6 KB), the starting set (`CLAUDE.md`, `memory.md`, `memory/_state.md`, and `memory/profile/about.md` and `memory/profile/priorities.md` if they exist; well over 12 KB is a problem), any profile page over 2 KB.
 - **Safe-fix candidates:** a page missing `generated` but otherwise fine (give the file's modified time); a missing `type` the folder makes obvious; a folder missing from the router's Folders table; a broken link with exactly one obvious target (say which); a minutes page with a `source_id` but no ledger row.
 
 Don't check meetings against the meeting tool; the skill does that itself.

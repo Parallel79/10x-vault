@@ -20,7 +20,7 @@ Settings above: `review` is `auto` (write, then report what changed) or `confirm
 
 | Folder | What lives there | Open when |
 |---|---|---|
-| `memory/profile/` | About the owner: about, priorities, people, workflows, working style, things to set up later | Every session for about and priorities; people when a name comes up |
+| `memory/profile/` | About the owner, written when an assistant persona is set up: about, priorities, people, workflows, goals, working style; plus things to set up later | Every session for about and priorities, if they exist; people when a name comes up |
 | `memory/projects/` | One page per project or initiative, each with a next line and a Decisions section | A project, client or initiative is named, or a decision is asked about |
 | `memory/library/` | Reference knowledge, topics, captured sources, decisions not tied to one project | A topic, source or "what do we know about" question |
 | `memory/reference/` | Settings and lookups the skills use | A skill needs its settings |
@@ -30,11 +30,12 @@ Settings above: `review` is `auto` (write, then report what changed) or `confirm
 
 | The conversation mentions... | Look here first |
 |---|---|
-| A person | `aliases` in `memory/profile/people.md`, then pages that link to them |
+| What this vault is for | "This vault" in `CLAUDE.md`, then `memory/reference/about-this-vault.md` |
+| A person | `aliases` across `memory/` (and `memory/profile/people.md` if it exists), then pages that link to them |
 | A project, client or initiative | `memory/projects/index.md`, then the page, then its links |
 | A past decision | The project page's Decisions section, then `memory/library/` |
 | A source or document | `memory/library/index.md`, then `memory/sync-ledger.md`, then `raw/` |
-| Priorities or goals | `memory/_state.md`, then `memory/profile/priorities.md` |
+| Priorities or goals | `memory/_state.md`, then `memory/profile/priorities.md` or `goals.md` if they exist |
 | What changed recently, or when | The folder's `log.md` |
 
 ## System files

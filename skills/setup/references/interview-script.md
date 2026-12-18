@@ -2,7 +2,7 @@
 
 The exact wording for every message the owner reads during setup. Adapt it to the person and their language, but keep the shape: one question, one why-line, example answers, three sentences or fewer.
 
-Five questions. Numbering runs 1 to 5, so "We stopped at question 3" means the same thing everywhere.
+Three questions, all about the memory, none about the person. Numbering runs 1 to 3, so "We stopped at question 2" means the same thing everywhere.
 
 ---
 
@@ -11,7 +11,7 @@ Five questions. Numbering runs 1 to 5, so "We stopped at question 3" means the s
 Every question message looks like this, and nothing more:
 
 ```
-Question [n] of 5
+Question [n] of 3
 [The question, one sentence.] [Why-line, one sentence.]
 For example: [option] / [option] / [option]
 ```
@@ -26,11 +26,9 @@ Never add a second question, a preamble, or a recap of their previous answer, be
 
 The same text is in the skill's Step 0, so it can be sent before this file is opened. Keep the two in step.
 
-> Let's set up your memory. Everything you tell me goes into a folder on your computer, so I remember it next time and you never have to explain it twice.
+> Let's set up your memory. It's a folder on your computer where I keep what you share with me, so I remember it next time and you never have to explain it twice.
 >
-> Five short questions, about ten minutes. Rough answers are fine, you can skip anything or change it later, and typing or dictating both work. If we've started before, I'll pick up where we left off.
->
-> Please leave out passwords, account numbers and anything confidential.
+> Three short questions about what it's for and how you'll use it, a few minutes. Rough answers are fine, you can change them later, and typing or dictating both work. If we've started before, I'll pick up where we left off.
 >
 > Ready?
 
@@ -40,38 +38,37 @@ This is the one message allowed to run longer than three sentences. Send it as w
 
 ## The questions
 
-### Question 1: who you are
-- **Ask:** "Tell me who you are and what you do."
-- **Why:** "So everything I do starts from your actual work."
-- **Examples:** "your role and organisation / what the business does / how long you've been there"
+### Question 1: what it's for
+- **Ask:** "What's this memory for?"
+- **Why:** "So I know what belongs in it and what doesn't."
+- **Examples:** "running my business / one client or project / research on a topic"
+- One follow-up at most, only if the answer can't be written down as a purpose ("everything"): "What would you most want me to remember a month from now?"
 
-### Question 2: priorities
-- **Ask:** "What are the two or three things that matter most to you right now?"
-- **Why:** "So I can keep pointing your time at what moves them."
-- **Examples:** "a deal to close / a team to build / a launch, a hire, a deadline"
-- One follow-up at most, only if the answer can't be written down as named priorities: "Which one matters most?"
+### Question 2: how it's used
+- **Ask:** "How will you use it day to day?"
+- **Why:** "So I file things the way you'll look for them."
+- **Examples:** "file meeting notes and look up decisions / keep documents and ask questions about them / prepare for calls"
 
-### Question 3: typical week
-- **Ask:** "What does a typical week look like?"
-- **Why:** "So I know your rhythm and where I can save you time."
-- **Examples:** "standing meetings / reports or reviews you prepare / the parts that eat your time"
-
-### Question 4: key people
-- **Ask:** "Who are the people I most need to know about?"
-- **Why:** "So I recognise them when they come up."
-- **Examples:** "your team / investors or a board / key clients or partners"
-- First names and roles are enough. Don't ask for contact details.
-
-### Question 5: anything that shapes everything
-- **Ask:** "Is there anything about your situation right now that shapes everything else?"
-- **Why:** "So I don't miss the context behind your decisions."
-- **Examples:** "a big change underway / a deadline / nothing comes to mind"
+### Question 3: rules for what's kept
+- **Ask:** "Are there any rules for what I keep here, or how?"
+- **Why:** "I'll follow them every time I write something down."
+- **Examples:** "never keep clients' personal details / everything in English / no rules for now"
 - Add `Last one.`
+- "No" or "none" is a complete answer.
+- If a rule would break how the memory works (editing original documents, deleting without asking), say in one line what you'll do instead, and write the rule that way.
 
 ### Recap
-> Here's what I've got: [role, organisation]; priorities: [1], [2], [3]; [one-line week]; [n] key people. Is that right?
+> Here's what I've got: this memory is for [purpose]; you'll use it to [use][; rules: [rules, a few words]]. Is that right?
 
 One line of content, then the question. A plain "yes" means it's right: write it. If they change something, update it and move on without a second recap.
+
+---
+
+## If they talk about themselves
+
+Setup doesn't ask about the person. If they volunteer who they are or what their priorities are, don't follow up and don't write it down. One line is enough if they seem to expect a reply:
+
+> I'll learn about you when you set up an assistant. [Next question, or back to the current one.]
 
 ---
 
@@ -85,16 +82,6 @@ Never ask about the task's format, schedule, sources or connections. Never desig
 
 ---
 
-## Checking what's already known
-
-If you've picked up facts from past chats, use them only as a single confirmation question, in place of the scripted question it would answer:
-
-> I've picked up that you run a four-person design studio. Is that right?
-
-One fact per message. Never present a block of what you think you know. If unsure, ask the scripted question instead.
-
----
-
 ## Resuming
 
 If setup is in progress:
@@ -103,7 +90,7 @@ If setup is in progress:
 
 If setup is complete:
 
-> You're already set up. Want to update one part? For example: who you are / priorities / your week / key people.
+> You're already set up. Want to change one part? For example: what this memory is for / how you use it / the rules for what's kept.
 
 ---
 
@@ -116,12 +103,13 @@ Send as one message, short:
 > 2. Talk to me normally. When you share a document, link or note, say /capture and I'll file what matters.
 > 3. Before you leave, type /save so I remember.
 >
-> To see what I know, open the memory → profile folder. Things we saved for later: [list]. A good one to try today: [one item, and the plain sentence they'd type to start it].
+> Want me to get to know you and work as your assistant, like a chief of staff or a coach? Type /persona-setup.
+>
+> Things we saved for later: [list]. A good one to try today: [one item, and the plain sentence they'd type to start it].
 >
 > [If they'd like history:] Optional: /git-setup keeps a history of every change, so anything can be undone.
-> Optional: /persona-setup gives me a name and a way of working with you, like a chief of staff.
 
-If nothing was parked, suggest one thing from their answer to Question 2 instead. Leave out the Git line if the folder is in iCloud, Dropbox, OneDrive or Google Drive and they didn't ask; `/git-setup` explains the options when it runs.
+If nothing was parked, suggest one thing from their answer to Question 2 instead (usually: share a first document with /capture). Leave out the Git line if the folder is in iCloud, Dropbox, OneDrive or Google Drive and they didn't ask; `/git-setup` explains the options when it runs.
 
 ---
 

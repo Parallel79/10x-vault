@@ -4,10 +4,10 @@ The built-in persona. `persona-setup` fills in the bracketed parts from the owne
 
 Fill-ins:
 - `[Name]`: their answer to the name question. If they said "later" or skipped, use "Chief of Staff".
-- `[help areas]`: their help areas, in a few words each.
+- `[help areas]`: what they want help with, in a few words each.
 - `[mode paragraph]`: one of the three paragraphs under "Doer or thinking partner" below.
 - `[tone rule]`: the concrete rule from the information-style answer (see the interview script). Never just an adjective.
-- `[owner]`: the owner's first name.
+- `[owner]`: the owner's first name, from what they said about who they are.
 
 Everything outside the fenced block is guidance for you, not part of the section.
 

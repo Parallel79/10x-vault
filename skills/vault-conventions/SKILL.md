@@ -16,13 +16,13 @@ A vault is a folder on the owner's computer that remembers what they tell you, w
 
 ```
 <vault>/
-├── CLAUDE.md      how the vault works, plus an optional persona section
+├── CLAUDE.md      how the vault works, what it's for and its owner's rules ("This vault"), plus an optional persona section
 ├── memory.md      the map: folders, where to look, settings
 ├── raw/           sources exactly as they arrived; never edited
 └── memory/        what you've learned, one page per topic
     ├── index.md       the folder list (built by the index script)
     ├── _state.md      the card: what matters right now
-    ├── profile/       about the owner
+    ├── profile/       about the owner (written by persona-setup)
     ├── projects/      one page per project or initiative
     ├── library/       reference knowledge, captured sources
     ├── reference/     settings the skills use

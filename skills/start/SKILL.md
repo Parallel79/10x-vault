@@ -8,7 +8,7 @@ argument-hint: "[optional: extra steps for this session, e.g. 'also check my cal
 
 Reads a small set of files, runs any extra steps given for this session, and opens with where things stand. The owner should never have to explain what's going on; you already know.
 
-**Light start, deep reach.** Don't read the vault. Read the map (`memory.md`), the card (`memory/_state.md`) and a couple of small profile pages. That's enough to open well, and it stays the same size however large the vault grows. Everything else is one search away.
+**Light start, deep reach.** Don't read the vault. Read the map (`memory.md`), the card (`memory/_state.md`) and a couple of small profile pages if there are any. That's enough to open well, and it stays the same size however large the vault grows. Everything else is one search away.
 
 ## Step 1 — Read the starting set
 
@@ -17,7 +17,7 @@ Load the `vault-conventions` skill with the Skill tool if it isn't loaded yet. T
 1. `CLAUDE.md`, only if it isn't already in your context.
 2. `memory.md`: the map and settings (`layout`, `review`, `persona`, `git`).
 3. `memory/_state.md`: the card.
-4. `memory/profile/about.md` and `memory/profile/priorities.md`, in full. Both are small.
+4. `memory/profile/about.md` and `memory/profile/priorities.md`, in full, if they exist. Both are small. A vault without a persona may have neither; what the vault is for is in the "This vault" section of `CLAUDE.md`.
 5. With a persona only: `memory/profile/style.md`.
 
 **Layout.** If `layout` isn't `"3.0"`, this is an older vault. Follow `references/older-layouts.md` in `vault-conventions`: read what's there, open as below, and add one line to "On my radar" that `/health-check` can bring it up to date.
@@ -40,7 +40,7 @@ Look in this order and use the first that exists (only the status line and the g
 
 1. `memory/goals/`: the newest weekly page from the last 7 days, and the year's objectives page.
 2. `memory/profile/goals.md`.
-3. `memory/profile/priorities.md` (already read).
+3. `memory/profile/priorities.md` (already read, if it exists).
 
 Never create a goals page here.
 
@@ -61,9 +61,11 @@ If the owner added steps to `/start` ("and check my calendar"), run them now and
 
 ### A new vault
 
-If there's little beyond the profile (no active projects, nothing captured):
+If there's little in memory yet (no active projects, nothing captured):
 
-> "My memory is still early: I have your profile and priorities, not much history yet. What's on your mind today?"
+> "My memory is still early: I know what it's for, not much history yet. What's on your mind today?"
+
+With a persona, say it in the persona's voice, and mention what it already knows about them ("I know you and your priorities, not much history yet.").
 
 Then let them lead.
 
