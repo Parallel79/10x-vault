@@ -1,18 +1,24 @@
 # Minutes template
 
-Filename: `/outputs/meetings/YYYY-MM-DD-<slug>.md`. Omit any section with nothing in it.
+File: `memory/meetings/YYYY-MM-DD-<slug>.md`. Omit any section with nothing in it.
 
 ```markdown
 ---
-title: ""                     # e.g. "Discovery call — Acme (Jordan Lee)"
-date: YYYY-MM-DD
 type: meeting
-attendees: []                 # names as they should appear in memory
-source: granola               # granola | fireflies | otter | fathom | zoom | paste | file | debrief
-source_link: ""               # URL back to the meeting tool's note, if any
+title: ""                     # e.g. "Discovery call: Acme (Jordan Lee)"
+description: ""               # one sentence, 200 characters or fewer: who met, about what, main outcome
+tags: [meeting]
+origin: source
+sources:
+  - resource: ""              # link to the meeting tool's note (https://…); with none, "session:minutes-YYYY-MM-DD"; or the raw/ file
+generated:
+  by: "/minutes"
+  at: ""                      # now, ISO 8601 with offset
+date: YYYY-MM-DD
+attendees: []                 # names as they appear in memory
+meeting_source: granola       # granola | fireflies | otter | fathom | zoom | paste | file | debrief
 source_id: ""                 # matches the ledger: granola:<id>, paste:<slug>, debrief:<slug>
 languages: []                 # e.g. [en] or [fa, en]
-tags: [meeting]
 ---
 
 # [Title]
@@ -47,7 +53,7 @@ tags: [meeting]
 ## Risks
 - Anything that could derail a decision, deal or deadline.
 
-## People & context learned
+## People and context learned
 - **[Name]** — role, company, what they care about, how they came to the meeting.
 
 ## Quality notes

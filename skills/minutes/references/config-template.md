@@ -1,18 +1,16 @@
 ---
-type: reference
+type: system
 title: "Meeting settings"
-description: "How /minutes finds meetings, writes minutes and routes action items."
-sources: []
+description: "How /minutes finds meetings, writes minutes and sends action items."
+tags: [system]
 generated:
   by: "/minutes"
   at: ""
-aliases: ["meeting config", "minutes settings"]
-tags: [reference, system]
 ---
 
 # Meeting settings
 
-Read by `/minutes` on every run, and by `/start`, `/review` and `/health-check`. Edit freely — plain language is fine where a value needs explaining.
+Read by `/minutes` on every run, and by `/start` and `/health-check`. Edit freely; plain language is fine where a value needs explaining.
 
 ## Source
 meeting_tool: detect          # detect | granola | fireflies | otter | fathom | zoom | none
@@ -22,7 +20,7 @@ working_language: English     # language the minutes are written in
 language_notes: []            # e.g. [farsi] — loads the matching pack from the skill's references/
 
 ## Review
-review: external-only         # always | external-only | never
+minutes_review: external-only # external-only (write minutes, ask before sending anything out) | always (ask before writing anything)
 
 ## Action item destination
 destination: markdown         # airtable | asana | todoist | linear | trello | notion | markdown
@@ -53,5 +51,5 @@ hourly_rule: none
 #   rate [rate]. Ask for duration if the meeting tool doesn't give one.
 
 ## Other rules (optional)
-# Free-text rules specific to this executive, e.g. referral tracking,
+# Free-text rules specific to this owner, e.g. referral tracking,
 # meetings never to surface in /start.
