@@ -43,7 +43,7 @@ Onboarding/setup, `start`, `save`, `recenter` stay skills: they need the live co
 
 ### D10 — Build from `parallel79-cos` in a new private repo · Decided · 2026-12-18
 The full history of `pifpof/parallel79-cos` (all branches and tags) was pushed into a new private repo, `Parallel79/10x-vault`, which is `origin` for `repo/`. The public `pifpof/parallel79-cos` is left untouched as `upstream` and is deprecated later as planned. 10x Brain's pieces are ported in.
-**Why:** keeps the history, sits next to 10x Brain and 10x Wiki in the Parallel79 org, and keeps work in progress private until release. Install command: `/plugin marketplace add Parallel79/10x-vault`. Whether to make the repo public at release is open: see `07`.
+**Why:** keeps the history, sits next to 10x Brain and 10x Wiki in the Parallel79 org, and keeps work in progress private until release. Install command: `/plugin marketplace add Parallel79/10x-vault`. It goes public at release (D16).
 
 ### D11 — `origin` describes how knowledge entered · Decided · 2026-12-18
 Values: `source` (compiled from `raw/` or a meeting), `conversation` (from a session), `derived` (synthesized only from other memory pages; every `sources` entry must then be a `memory/` path). Which skill wrote it is already in `generated.by`.
