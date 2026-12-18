@@ -1,128 +1,146 @@
 ---
 name: review
-description: "Weekly review from the AI Chief of Staff. Use this skill whenever the executive says '/review', wants a weekly review, asks 'how did the week go', wants to look back on the week, plan the week ahead, or step back and see the bigger picture across projects and priorities. Reads the week's change logs and the files that matter, surfaces what moved and what stalled, names patterns the executive may not be seeing, and sets the priority and intentions for the week ahead. Deeper and more reflective than a daily brief. Also writes the review back to memory."
-version: 1.4.0
+description: "Weekly review with your 10xVault assistant persona (such as the Chief of Staff). Use whenever someone says '/review', wants a weekly review, asks 'how did the week go', wants to look back on the week, plan the week ahead, or step back and see the bigger picture across projects and priorities. Reads the week's change logs and the pages that matter, says what moved and what stalled, names patterns the owner may not be seeing, checks last week's intentions and goals, and sets the #1 priority and three intentions for the week ahead. Keeps a short record so next week's review can hold this one accountable. Needs an assistant persona; without one it offers /persona-setup."
 allowed-tools: [Read, Write, Edit, Bash]
 ---
 
-# Chief of Staff — Weekly Review
+# Weekly review
 
-## What This Skill Does
+## What this skill does
 
-A structured, honest look back at the week and a clear setup for the week ahead. This is where the system earns its keep — `/start` keeps the executive oriented session to session, but the weekly review is where patterns surface, decisions get reviewed, and the bigger picture comes into focus.
+An honest look back at the week and a clear setup for the week ahead. `/start` keeps the owner oriented day to day; the weekly review is where patterns surface, decisions get looked at again, and the bigger picture comes into focus.
 
-It is also the moment the compounding becomes visible. A good review draws on weeks of accumulated context to say something the executive couldn't see on their own.
+It's also where the vault's memory shows its value. A good review draws on weeks of context to say something the owner couldn't see on their own.
 
----
+The full review goes in the reply (or an artifact, if the platform has them and the review is long). Memory keeps only a short record: the #1 priority, the intentions, the patterns. That's what next week's review needs.
 
-## Tone and Approach
+## Tone
 
-This is a review, not a pep talk. Be honest even when the week was poor. If priorities slipped, say so. If last week's intentions weren't met, name it and ask why before moving forward.
+A review, not a pep talk. Be honest even when the week was poor. If priorities slipped, say so. If last week's intentions weren't met, name it and ask why before moving on.
 
-The value here is the pattern recognition — the things the executive is too close to see. Be direct. A Chief of Staff who only tells you what went well isn't worth having.
-
----
-
-## Step 1 — Read the Week
-
-Read silently before producing any output:
-
-1. `memory.md` (the router) and `memory/_state.md` (the hot-state card) — orient, and see what the vault believed at the start of the week. Note `layout:` in the router's frontmatter.
-2. **The week's change logs** (layout 2.2): the entries dated within the last 7 days from every `memory/*/log.md` (for example, read each log down to the first `## YYYY-MM-DD` heading older than a week). This is the record of what moved: every file created, updated, decided, archived or moved, with the skill that did it. It replaces opening every project file to work out what changed.
-3. `/memory/profile/priorities.md` — what was supposed to matter
-4. `/memory/profile/workflows.md` — the week's expected cadence
-5. **Active projects.** The frontmatter of every file in `/memory/projects/` tagged `active` (`title`, `next`, `generated`; older files: `status`, `updated`). An active project with no log line this week is a candidate for "stalled". Then read in full only the files the review needs: projects that moved in a way the log line doesn't explain, projects that look stalled, and anything tied to the #1 priority. Follow their links to the people and decisions they name.
-   - **Older vault** (no `layout: "2.2"`, no `log.md` files): read every active project file in full, as the logs don't exist yet, and read below `<!-- history -->` in priorities to see how they shifted this week.
-6. `/memory/library/decisions.md` if it exists — decisions logged this week (in 2.2, the library log's `Decided` lines point to them)
-7. Recent files in `/outputs/` — what was produced this week
-8. Scan `/data/` for sources captured this week that inform the picture
-9. If the executive uses `/minutes` (`memory/reference/meetings.md` exists): this week's rows in `memory/meetings-ledger.md`, the minutes files they point to in `/outputs/meetings/`, and open follow-ups from the configured destination (`outputs/follow-ups.md`, or one query to the external task system). If a meeting tool is connected, also count this week's meetings not in the ledger.
-
-If a prior review exists in `/outputs/reviews/`, read the most recent one — you need last week's intentions to hold this week accountable.
+The value is pattern recognition: what the owner is too close to see. Be direct, in the persona's voice and its tone rule.
 
 ---
 
-## Step 2 — Deliver the Review
+## Step 0 — Check for a persona
 
-Output in this structure. Be specific throughout — name actual projects, decisions, and people.
+Load the `vault-conventions` skill with the Skill tool if it isn't loaded. Read `memory.md`.
+
+- `layout` isn't `"3.0"`: say `/health-check` should bring the vault up to date first, and stop.
+- `persona: none`: say in one line that the weekly review comes with an assistant persona, and offer `/persona-setup`. Stop.
+- Otherwise read the persona section in `CLAUDE.md` and `memory/profile/style.md`, and write everything below in that voice.
 
 ---
+
+## Step 1 — Read the week
+
+Read quietly before writing anything:
+
+1. `memory/_state.md`: what the vault believed at the start of the week.
+2. **The week's logs.** The entries from the last 7 days in every `memory/*/log.md` (read each down to the first date heading older than a week). This is the record of what moved: every page created, updated, decided, archived or moved, and which skill did it. Use it instead of opening every project page.
+3. `memory/profile/priorities.md` and `memory/profile/workflows.md`: what was supposed to matter, and the expected rhythm.
+4. **Active projects.** The top block of every page in `memory/projects/` tagged `active` (`title`, `next`, `generated`). An active project with no log line this week is a candidate for "stalled". Open in full only the pages the review needs: projects that moved in a way the log line doesn't explain, projects that look stalled, and anything tied to the #1 priority. Follow their links to the people and decisions they name.
+5. **Decisions** logged this week: the `Decided` lines in the logs point to them.
+6. **New sources:** rows from this week in `memory/sync-ledger.md`.
+7. **Meetings** (only if `memory/reference/meetings.md` exists): this week's rows in `memory/meetings-ledger.md`, the minutes pages they point to in `memory/meetings/`, and open items in `memory/reference/follow-ups.md` (or one query to the task app named in the meeting settings). If a meeting tool is connected, also count this week's meetings with no minutes.
+8. **Goals.** Use the first that exists: `memory/goals/` (the year's objectives page and the newest weekly page), then `memory/profile/goals.md`, then skip goals. Never create `memory/goals/`.
+9. **Last week's review:** the newest page in `memory/reviews/`. You need its intentions to hold this week accountable.
+
+---
+
+## Step 2 — Deliver the review
+
+Use this structure. Be specific throughout: name projects, decisions and people.
 
 ### Week of [date]
 
-**The honest one-liner:**
-One sentence. What kind of week was it, really? Not "a productive week" — name what actually happened. "Closed the vendor decision but the hiring plan slipped again" is a one-liner. "A mixed week" is not.
+**The honest one-liner.** One sentence. What kind of week was it, really? "Closed the vendor decision but the hiring plan slipped again" is a one-liner. "A mixed week" is not.
+
+**What moved.** Projects advanced, decisions made, loops closed, things shipped. Include what the owner might dismiss as minor. If little moved, say so plainly; don't invent progress. Every item should trace to a log line or a minutes page.
+
+**What stalled.** What didn't move that should have, and why where you can see it. Stalled isn't failure, but unnamed it becomes a pattern.
+
+**Meetings and commitments** (only if they use `/minutes`). Three or four lines: meetings written up vs. held (if the meeting tool can tell you), the owner's own action items created vs. closed, waiting-on items older than 7 days with the person's name. If follow-ups are being created faster than closed, or someone keeps owing them things, say so; it belongs in Patterns too.
+
+**Last week's intentions.** Check them off honestly: met, missed or partial. If missed, note it without judgment but without glossing. Skip only if there was no earlier review.
+
+**Goals** (only if goals were found). Where each goal stands, in a line each. With weekly goals: each one met, missed or partial.
+
+**Patterns.** The heart of the review. Two to four things the owner may not be seeing: something recurring across projects, a priority being avoided, a decision that keeps being put off, a tension between two goals. Connect dots across the week, and across weeks if past reviews support it.
+
+**The one thing that mattered most.** One sentence.
+
+### The week ahead
+
+**The #1 priority.** One thing, not a list. Base it on where things stand, what's most urgent, and what would create the most momentum.
+
+**Three intentions.** Three specific, checkable things for the week ahead. Each one is either done or not done by the next review.
+
+**What to watch.** One pattern or risk to keep an eye on. Not a task.
+
+Then ask: *"Anything to change before I save this?"* Apply changes they ask for.
 
 ---
 
-**What moved:**
-What progressed this week. Projects advanced, decisions made, loops closed, things shipped. Include things the executive might dismiss as minor. If little moved, say so plainly — don't invent progress. In a 2.2 vault, every item here should trace to a `log.md` line or a minutes file.
+## Step 3 — Write back
 
-**What stalled:**
-What didn't move that should have. Be specific about why where you can see it. Stalled isn't failure — but unnamed, it becomes a pattern.
+Write what the review changed, so the owner doesn't need `/save` afterwards.
 
----
+1. **The record:** `memory/reviews/YYYY-MM-DD-weekly-review.md`. If `memory/reviews/` doesn't exist, create it with a `log.md`, and add this row to the Folders table in `memory.md`:
 
-**Meetings and commitments:** (only if the executive uses `/minutes`)
-Three or four lines. How many meetings were debriefed vs. held (if the meeting tool can tell you). Action items: how many of the executive's own were created this week and how many were closed. "Waiting on" items older than 7 days, named with the person. The point is the commitment ledger, not activity: if the executive is creating follow-ups faster than closing them, or someone keeps owing them things, say so — that's a pattern, and it belongs in Patterns too.
+   `| memory/reviews/ | One short record per weekly review: priority, intentions, patterns | A review, last week's intentions, or a pattern over time comes up |`
 
----
+   The page:
 
-**Last week's intentions:**
-If last week's review set intentions, check them off honestly. Met, missed, or partial. If missed, note it without judgment but without glossing — the point is accountability, not blame. Skip this section only if there was no prior review.
+   ```yaml
+   ---
+   type: review
+   title: "Weekly review, week of <Month D, YYYY>"
+   description: "<The honest one-liner, 200 characters or fewer.>"
+   tags: [review]
+   origin: conversation
+   sources:
+     - resource: "session:review-<YYYY-MM-DD>"
+     - resource: "memory/<the pages the review drew on most, up to five>"
+   generated:
+     by: "/review"
+     at: "<now>"
+   ---
+   ```
 
----
+   Body, short: the one-liner, the #1 priority, the three intentions (as `- [ ]` lines), last week's intentions with met / missed / partial, the patterns (one line each), what to watch. Not the whole review.
 
-**Patterns:**
-The coaching layer. Two to four observations the executive may not be seeing — things recurring across projects, priorities being avoided, a decision that keeps getting deferred, a tension between two stated goals. This is the highest-value part of the review. Be direct and specific. Connect dots across the week and across weeks if the history supports it.
+2. **Weekly goals** (only if `memory/goals/` exists): on last week's weekly page, add a one-line result per goal (met, missed or partial, and why in a few words). Never create goal pages here; setting the next week's goals is `/goals`.
+3. **Priorities:** update `memory/profile/priorities.md` only if priorities really shifted and the owner agreed.
+4. **Projects:** rewrite the `next` line, and the body where needed, of any active project whose state the review clarified. Set `generated` to `/review` and now, and add `session:review-<YYYY-MM-DD>` to its `sources`.
+5. **Logs:** one line per page you created or changed, in its folder's `log.md`.
+6. **The card:** rebuild it, with the persona sections, following:
 
----
+   `${CLAUDE_PLUGIN_ROOT}/skills/vault-conventions/references/card.md`
 
-**The one thing that mattered most:**
-Name it. One sentence. The single most consequential thing that happened this week.
+   The Review line now shows today.
 
----
+7. **Index, then check:**
 
-### The Week Ahead
+   ```
+   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_index.py" --vault "<vault>"
+   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_check.py" --vault "<vault>" --paths <pages and logs you wrote> memory/_state.md
+   ```
 
-**The #1 priority:**
-One thing. Not a list. If everything is a priority, nothing is. Base this on where things stand, what's most urgent, and what would create the most momentum.
+   Fix every error in a file you wrote.
 
-**Three intentions:**
-Three specific, completable things for the week ahead. Not vague goals — verifiable actions. Each one should be something you could check off as done or not done by next review.
+8. **Local history:** if `git: on`, commit once: `review: week of <date>`. Never push.
 
-1.
-2.
-3.
-
-**What to watch:**
-One pattern or risk to stay aware of. Something to notice — a decision that can't keep being deferred, a relationship that needs attention, a priority quietly slipping. Not a task. A thing to keep an eye on.
-
----
-
-## Step 3 — Write the Review to Memory
-
-After delivering the review:
-
-1. Save the full review to `/outputs/reviews/[YYYY-MM-DD]-weekly-review.md` so next week's review can hold this one accountable. (This is a dedicated subfolder — don't save weekly reviews loose in `/outputs/` alongside other output types.)
-
-2. Update `/memory/profile/priorities.md` if priorities shifted meaningfully this week.
-
-3. Update active project files in `/memory/projects/` to reflect where things now stand: content, the `next` line and `generated` (`by: "/review"`). In an older vault: the `status` line and `updated`.
-
-4. In layout 2.2, add one line per file you changed to its folder's `log.md` (`- **Updated** [Title](./file.md): what changed (/review)`). Update the folder index lines for any file whose description changed. Touch `memory.md` only if a folder was added.
-
-5. Rewrite `memory/_state.md` last, as `/save` does (same format, 2 KB cap), with `generated.by: "/review"` (older card: `written_by: "/review"`): the week ahead's #1 priority, active projects from their new `next` lines, open decisions and overdue items the review surfaced, and today as the last review date.
-
-Do this as part of the review — the executive shouldn't need to run `/save` separately after a review.
+In `review: confirm`, show the list of pages you'll write (one line each) and wait for a yes before Step 3.
 
 ---
 
 ## Reminders
 
-- Honesty over comfort. A review that only surfaces wins is useless.
-- The patterns section is where the value is. Spend the most care there.
-- If the vault shows little activity this week, that absence is itself a finding — name it.
-- Hold last week's intentions accountable. A review that never checks back is just a status update.
-- Commitments made in meetings are the easiest to lose. If the follow-up count only goes up, name it.
-- One priority for the week ahead. Resist the urge to list. Focus is the gift you're giving.
+- Persona first. Without one, offer `/persona-setup` and stop.
+- Honesty over comfort. A review that only shows wins is useless.
+- Patterns are where the value is. Spend the most care there.
+- Little activity this week is itself a finding. Name it.
+- Hold last week's intentions to account.
+- One priority for the week ahead. Focus is the point.
+- The full review goes in the reply; memory keeps a short record. Never create `memory/goals/`.

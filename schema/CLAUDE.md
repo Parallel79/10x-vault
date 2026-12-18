@@ -89,7 +89,7 @@ The full rules are in the vault-conventions skill. After writing, the skill runs
 | `/query` | Answers a question from memory, with sources |
 | `/health-check` | Finds problems in the vault and offers safe fixes |
 
-Optional: `/minutes` (meetings), `/goals` (yearly and weekly goals), `/git-setup` (local history), `/undo` (with local history), `/persona-setup` (an assistant persona).
+Optional: `/minutes` (meetings), `/goals` (yearly and weekly goals), `/git-setup` (local history), `/undo` (with local history), `/persona-setup` (an assistant persona, which adds `/review` for a weekly review and `/recenter` to keep it in character).
 
 <!-- 10x-vault:persona:start none -->
 <!-- No persona. /persona-setup writes one here; everything between these markers belongs to it. -->
