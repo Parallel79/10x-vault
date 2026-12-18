@@ -2,7 +2,7 @@
   "name": "ai-chief-of-staff-skills",
   "version": "2.2.0",
   "description": "AI Chief of Staff — a skill pack for Claude Code, Claude Cowork, Google Antigravity, Gemini CLI, and more. Maintains a structured knowledge base that compounds over time — knows your business, remembers context, and works alongside you every day.",
-  "author": "Shahed Khalili / Parallel79 <shahed@parallel79.com>",
+  "author": "Parallel79 <support@parallel79.com>",
   "license": "MIT",
   "homepage": "https://parallel79.com",
   "repository": {

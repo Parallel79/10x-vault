@@ -3,8 +3,8 @@
   "version": "2.2.0",
   "description": "A personal AI Chief of Staff for executives. Maintains a structured knowledge base that compounds over time \u2014 knows your business, remembers context, and works alongside you every day. Based on the Karpathy LLM wiki pattern: no vector database, no embeddings, just a human-readable Markdown wiki that grows more valuable with every session.",
   "author": {
-    "name": "Shahed Khalili / Parallel79",
-    "email": "shahed@parallel79.com"
+    "name": "Parallel79",
+    "email": "support@parallel79.com"
   },
   "homepage": "https://parallel79.com",
   "repository": "https://github.com/pifpof/parallel79-cos",
