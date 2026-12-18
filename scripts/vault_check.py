@@ -1,4 +1,4 @@
-"""Check a 10x Vault (layout 3.0) against the page format and vault rules.
+"""Check a 10xVault (layout 3.0) against the page format and vault rules.
 
     python3 vault_check.py [--vault PATH] [--paths FILE ...] [--json]
 

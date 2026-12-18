@@ -1,6 +1,6 @@
 ---
 name: health-check
-description: "Check that your 10x Vault memory is in good shape, fix what's safe, and ask about the rest. Use whenever someone says '/health-check', '/lint', asks to 'check my memory', 'clean up', 'tidy things up', 'is everything OK', wants to know if the vault is healthy, or periodically as maintenance. Runs the vault checker over every page (format, sources, broken links, the indexes, logs and card), looks for stale projects, contradictions, sources waiting to be filed and meetings without minutes, rebuilds the indexes and card, and offers to bring an older vault up to date one step at a time. Never deletes anything without asking. Run it weekly or monthly."
+description: "Check that your 10xVault memory is in good shape, fix what's safe, and ask about the rest. Use whenever someone says '/health-check', '/lint', asks to 'check my memory', 'clean up', 'tidy things up', 'is everything OK', wants to know if the vault is healthy, or periodically as maintenance. Runs the vault checker over every page (format, sources, broken links, the indexes, logs and card), looks for stale projects, contradictions, sources waiting to be filed and meetings without minutes, rebuilds the indexes and card, and offers to bring an older vault up to date one step at a time. Never deletes anything without asking. Run it weekly or monthly."
 ---
 
 # Health check

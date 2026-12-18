@@ -1,4 +1,4 @@
-"""Rebuild the folder indexes of a 10x Vault (layout 3.0) from page frontmatter.
+"""Rebuild the folder indexes of a 10xVault (layout 3.0) from page frontmatter.
 
     python3 vault_index.py [--vault PATH] [--check] [--json]
 

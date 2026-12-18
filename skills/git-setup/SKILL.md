@@ -49,7 +49,7 @@ Run these quietly. Only a missing Git stops the skill; everything else adjusts t
    - It prints the vault path: a repository already exists. Skip to Step 3's last item (first version), then Step 4.
    - It prints a parent folder: the vault sits inside another repository. The vault gets its own; say so in one line, and suggest adding the vault's path to the parent's `.gitignore` so the two histories stay apart. Continue on a yes.
    - It fails: not a repository. Continue.
-4. **An existing remote.** If the repository already has one (`git -C "<vault>" remote -v`), say in plain words: 10x Vault never uploads or pushes, so that copy won't be kept up to date by any skill. Offer to remove the link with `git -C "<vault>" remote remove <name>`. Do it only on a yes. Never push.
+4. **An existing remote.** If the repository already has one (`git -C "<vault>" remote -v`), say in plain words: 10xVault never uploads or pushes, so that copy won't be kept up to date by any skill. Offer to remove the link with `git -C "<vault>" remote remove <name>`. Do it only on a yes. Never push.
 5. **Repositories inside the vault:** `find "<vault>" -mindepth 2 -name .git -prune` lists folders that already have their own history. Add each one's path to `.gitignore`.
 6. **Big or private files:** list anything over 50 MB, and any file whose name suggests passwords or keys (`.env`, `*.key`, `*credentials*`, `*secret*`). Propose adding them to `.gitignore`. History keeps every version forever, so leave them out before the first version, not after.
 
@@ -64,7 +64,7 @@ Run these quietly. Only a missing Git stops the skill; everything else adjusts t
 2. Create the repository:
    - **Ordinary folder:** `git -C "<vault>" init -b main`.
    - **Synced folder:** `git init -b main --separate-git-dir "$HOME/.vault-git/<vault-folder-name>.git" "<vault>"`. The history lives in that folder; the vault holds only a one-line `.git` file pointing to it. Tell the owner where the history is, in one line. If that folder name is taken, add a number.
-3. **A name for the versions.** If `git -C "<vault>" config user.email` prints nothing, set one for this vault only: `git -C "<vault>" config user.name "10x Vault"` and `git -C "<vault>" config user.email "vault@localhost"`. It never leaves the computer.
+3. **A name for the versions.** If `git -C "<vault>" config user.email` prints nothing, set one for this vault only: `git -C "<vault>" config user.name "10xVault"` and `git -C "<vault>" config user.email "vault@localhost"`. It never leaves the computer.
 4. **Switch history on.** Set `git: on` in the frontmatter of `memory.md`, then rebuild the indexes and run the checker on `memory.md`:
 
 ```

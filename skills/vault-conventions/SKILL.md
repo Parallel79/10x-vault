@@ -1,12 +1,12 @@
 ---
 name: vault-conventions
-description: Shared rules for every 10x Vault skill. How the vault is laid out, the page format, how to read and write memory, the index and log, the card, review modes, and how to run the checker and index scripts. Loaded by the other 10x Vault skills before they read or write a vault; not run on its own.
+description: Shared rules for every 10xVault skill. How the vault is laid out, the page format, how to read and write memory, the index and log, the card, review modes, and how to run the checker and index scripts. Loaded by the other 10xVault skills before they read or write a vault; not run on its own.
 user-invocable: false
 ---
 
 # Vault conventions
 
-These are the rules every 10x Vault skill follows. Read them before you read or write a vault. They live in one place so every skill behaves the same way.
+These are the rules every 10xVault skill follows. Read them before you read or write a vault. They live in one place so every skill behaves the same way.
 
 The full field table and the checker's rules are in `references/page-format.md`. How to work in older vaults is in `references/older-layouts.md`.
 

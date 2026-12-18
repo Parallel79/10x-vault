@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Start of a session with a 10x Vault: picks up where you left off and opens with a short summary of where things stand. Use whenever someone says '/start', opens a new conversation in their vault, returns after time away, asks 'where are things', 'catch me up', 'what's going on', wants a status update, or expects you to already know what's happening. Also the place to add one-off extra steps for this session ('/start and check my calendar first'). Reads a small, fixed set of files whatever the vault size, then loads more only when the conversation needs it. With an assistant persona set up, opens with the persona's full brief instead of the neutral summary. Use at the top of nearly every session."
+description: "Start of a session with a 10xVault: picks up where you left off and opens with a short summary of where things stand. Use whenever someone says '/start', opens a new conversation in their vault, returns after time away, asks 'where are things', 'catch me up', 'what's going on', wants a status update, or expects you to already know what's happening. Also the place to add one-off extra steps for this session ('/start and check my calendar first'). Reads a small, fixed set of files whatever the vault size, then loads more only when the conversation needs it. With an assistant persona set up, opens with the persona's full brief instead of the neutral summary. Use at the top of nearly every session."
 argument-hint: "[optional: extra steps for this session, e.g. 'also check my calendar']"
 ---
 

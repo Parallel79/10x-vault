@@ -1,6 +1,6 @@
 ---
 name: capture
-description: "Add one source to your 10x Vault memory: a link, file, article, report, email, PDF or pasted text. Use whenever someone says '/capture', shares a URL or document and wants it kept, says 'add this', 'save this source', 'read this and remember it', 'file this', or drops in material they want absorbed. Keeps the original in raw/ exactly as it arrived, reads it with your priorities in mind, and updates every page it touches: projects, people, topics. Contradictions with what's already in memory are reported, never overwritten. Meeting transcripts go to /minutes instead."
+description: "Add one source to your 10xVault memory: a link, file, article, report, email, PDF or pasted text. Use whenever someone says '/capture', shares a URL or document and wants it kept, says 'add this', 'save this source', 'read this and remember it', 'file this', or drops in material they want absorbed. Keeps the original in raw/ exactly as it arrived, reads it with your priorities in mind, and updates every page it touches: projects, people, topics. Contradictions with what's already in memory are reported, never overwritten. Meeting transcripts go to /minutes instead."
 argument-hint: "<link, file, or pasted text>"
 ---
 

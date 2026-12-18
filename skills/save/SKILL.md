@@ -1,6 +1,6 @@
 ---
 name: save
-description: "End-of-session write-back for a 10x Vault. Use whenever someone is wrapping up, says '/save', 'save to memory', 'save this', 'remember this', 'write that down', or signals the conversation is ending. Writes everything that matters from the session back into memory (changed priorities, project updates, decisions, new people, new facts), logs each change, rebuilds the indexes and the card that the next /start reads, checks the result, and keeps local history if it's on. The habit that makes the vault worth having: nothing from a session is remembered next time without it. Prompt for it before any session ends."
+description: "End-of-session write-back for a 10xVault. Use whenever someone is wrapping up, says '/save', 'save to memory', 'save this', 'remember this', 'write that down', or signals the conversation is ending. Writes everything that matters from the session back into memory (changed priorities, project updates, decisions, new people, new facts), logs each change, rebuilds the indexes and the card that the next /start reads, checks the result, and keeps local history if it's on. The habit that makes the vault worth having: nothing from a session is remembered next time without it. Prompt for it before any session ends."
 ---
 
 # Save

@@ -1,4 +1,12 @@
-# Your AI Chief of Staff
+# 10xVault
+
+Install in Claude Code:
+
+```
+/plugin install 10x-vault --marketplace Parallel79/10x-vault
+```
+
+## Your AI Chief of Staff
 
 You've just hired a Chief of Staff. Not a chatbot you open when you need an answer — a system that knows your business, remembers your context, and works alongside you every day.
 

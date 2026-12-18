@@ -7,10 +7,10 @@
   },
   "plugins": [
     {
-      "name": "ai-chief-of-staff",
+      "name": "10x-vault",
       "source": "./",
-      "description": "A personal AI Chief of Staff for executives. Maintains a structured knowledge base that compounds over time — knows your business, remembers context, and works alongside you every day.",
-      "version": "2.2.0",
+      "description": "Turns a folder on your computer into a memory your AI keeps for you. Sources go in as they arrived, knowledge is compiled into a readable wiki, and it stays true over time. Optional assistant persona, such as a Chief of Staff.",
+      "version": "1.0.0-alpha.1",
       "author": {
         "name": "Parallel79"
       },

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "First-time setup of a 10x Vault: creates the memory folder and runs a short, plain-language first conversation about who you are, your priorities, your week and the people who matter. Use whenever someone says '/setup', wants to get started, set up their memory or vault, asks how to begin, has an empty folder, or wants to continue or redo a setup they started. Also use to update one part of their profile ('update my priorities', 'redo my key people'). Five questions, one at a time, with example answers; parks specific task requests on a 'Things to set up later' list; saves progress so it can resume. Run this before any other 10x Vault skill if there is no memory.md yet."
+description: "First-time setup of a 10xVault: creates the memory folder and runs a short, plain-language first conversation about who you are, your priorities, your week and the people who matter. Use whenever someone says '/setup', wants to get started, set up their memory or vault, asks how to begin, has an empty folder, or wants to continue or redo a setup they started. Also use to update one part of their profile ('update my priorities', 'redo my key people'). Five questions, one at a time, with example answers; parks specific task requests on a 'Things to set up later' list; saves progress so it can resume. Run this before any other 10xVault skill if there is no memory.md yet."
 ---
 
 # Setup

@@ -1,6 +1,6 @@
 ---
 name: sync
-description: "Catch up on everything waiting in your 10x Vault's raw/ folder and file it into memory. Use whenever someone says '/sync', has dropped files into raw/ without processing them, says 'catch up on what I added', 'process my sources', 'file everything new', 'I dumped a bunch of stuff in there', or wants memory brought up to date with their sources. Finds sources not yet compiled, works through them oldest first, connects related ones, and updates the pages they touch. Reports what changed and anything that disagrees with what memory already says. The batch version of /capture."
+description: "Catch up on everything waiting in your 10xVault's raw/ folder and file it into memory. Use whenever someone says '/sync', has dropped files into raw/ without processing them, says 'catch up on what I added', 'process my sources', 'file everything new', 'I dumped a bunch of stuff in there', or wants memory brought up to date with their sources. Finds sources not yet compiled, works through them oldest first, connects related ones, and updates the pages they touch. Reports what changed and anything that disagrees with what memory already says. The batch version of /capture."
 ---
 
 # Sync

@@ -1,6 +1,6 @@
 ---
 name: query
-description: "Answer a question from your 10x Vault memory, citing the pages it came from. Use whenever someone says '/query', asks about their own work, projects, people, decisions or history, says 'what do we know about X', 'what did we decide on Y', 'when did we last talk to Z', 'pull together everything on…', or wants an answer from their own notes rather than the open internet. Answers in the reply, or as an artifact for anything long. Writes nothing to memory unless asked ('save this', 'keep this answer'), and then files it as a page built from other pages."
+description: "Answer a question from your 10xVault memory, citing the pages it came from. Use whenever someone says '/query', asks about their own work, projects, people, decisions or history, says 'what do we know about X', 'what did we decide on Y', 'when did we last talk to Z', 'pull together everything on…', or wants an answer from their own notes rather than the open internet. Answers in the reply, or as an artifact for anything long. Writes nothing to memory unless asked ('save this', 'keep this answer'), and then files it as a page built from other pages."
 argument-hint: "<your question>"
 ---
 
