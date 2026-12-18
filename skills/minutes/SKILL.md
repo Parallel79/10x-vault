@@ -41,7 +41,7 @@ Read `memory.md` for `layout`, `review` and `git`. In an older vault (`layout` i
 
 Then read `memory/reference/meetings.md`, the meeting settings.
 
-**First run (no settings yet).** Ask two short questions, one per message, each easy to skip:
+**First run (no settings yet).** Before you look at the meeting, ask two short questions, one per message, each easy to skip. Ask the first, then stop and wait for the reply; don't draft anything until both are answered or skipped:
 
 1. *"Do you record your meetings with a tool like Granola, Otter or Fireflies? So I know where to find transcripts."*
 2. *"Where do your to-dos live? For example: Todoist, Asana, or a list I keep for you."*
@@ -133,10 +133,17 @@ FYI: …
 Memory: new person [name]; update [project]; log decision […]
 To send: 3 tasks → [task app]; 1 row → [CRM]
 
-Approve all, edit, or skip?
+[closing line]
 ```
 
 Drop empty lines. Put `(?)` after low-confidence items so the owner's eye goes there first.
+
+The follow-up list in the vault (`destination: markdown`, or items an app can't take) is part of the vault, not sending: write it with the minutes, and show it on the card as `Follow-ups: 2 items → your follow-up list`. Only items for another app go on the To send line.
+
+The closing line depends on what you're waiting for:
+- Waiting for approval (`minutes_review: always`, or the vault's `review` is `confirm`): *"Approve all, edit, or skip?"*
+- Already saved (the default), with items to send: *"Saved. Send the 3 tasks to [task app]? Or tell me what to change."*
+- Already saved, nothing to send: *"Saved. Tell me if anything needs changing."*
 
 The owner can approve all, edit in plain words ("drop the third one", "make that due Monday", "that's Sam, not Sean"), or skip. Apply edits, and re-show the card only if the change was big.
 
@@ -160,7 +167,7 @@ In this order, so a failure part-way leaves the vault consistent:
    | `memory/meetings/` | Minutes of meetings, one page per meeting | A meeting, or what was agreed with someone, comes up |
    ```
 2. **Memory updates** from the draft, as approved. Every page you touch gets the minutes page in its `sources`, which makes its `origin` `source`; set `generated` to `/minutes` and now.
-3. **Sending action items** (after the yes): follow `references/destinations.md` for the configured app and the `mapping` in the settings. Mine goes to the task app. Waiting on goes to the task app as a waiting item if `route_waiting_on` is true and the app supports it; otherwise to the follow-ups list. Others stay in the minutes unless `route_others: true`. Every item carries the meeting date, a short source quote and the minutes page path. **Before creating any task, look for an open one with the same meeting ID and a similar title.** If found, skip it and say so. If the app fails, or `destination` is `markdown`, write the items to `memory/reference/follow-ups.md` instead (shape in `references/destinations.md`) and tell the owner.
+3. **Sending action items** (after the yes): follow `references/destinations.md` for the configured app and the `mapping` in the settings. Mine goes to the task app. Waiting on goes to the task app as a waiting item if `route_waiting_on` is true and the app supports it; otherwise to the follow-ups list. Others stay in the minutes unless `route_others: true`. Every item carries the meeting date, a short source quote and the minutes page path. **Before creating any task, look for an open one with the same meeting ID and a similar title.** If found, skip it and say so. If the app fails, write the items to `memory/reference/follow-ups.md` instead (shape in `references/destinations.md`) and tell the owner. With `destination: markdown` there's nothing to send: the follow-up list is written with the minutes page, no yes needed.
 4. **Ledger row** in `memory/meetings-ledger.md`. Newest rows at the top. For paste and debrief, the source ID is `paste:<slug>` or `debrief:<slug>`. If the ledger doesn't exist, create it like this and add `- memory/meetings-ledger.md: every meeting processed` to the System files list in `memory.md`:
 
 ```markdown
@@ -181,6 +188,8 @@ generated:
 
 Update `generated.at` on every new row.
 
+**A transcript file in `raw/`** (file mode): it's a source like any other. Also add a row for it to `memory/sync-ledger.md` (the minutes page as what it fed; shape in `compiling.md` in `vault-conventions`), so `/sync`, `/start` and `/health-check` don't report it as waiting. Never move, rename or edit it. A transcript file outside the vault stays where it is.
+
 5. **Logs.** One line in the folder's `log.md` for each page you created or changed: `- **Created** [Acme discovery call](./2026-03-12-acme-discovery-call.md): minutes, 3 actions (/minutes)` in `memory/meetings/log.md`, and **Updated** or **Decided** lines in the other folders.
 6. **The card.** If `memory/_state.md` exists, rebuild it with the procedure in this file:
 
@@ -195,7 +204,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_check.py" --vault "<vault>" --paths
 
 Fix every error in a file you wrote before you confirm. If Python isn't available, say once that the checks couldn't run.
 
-8. **Local history.** If `git: on`, commit once: `minutes: <meeting title>`. Never push.
+8. **Local history.** If `git: on`, commit once: `minutes: <meeting title>`, including a transcript file in `raw/` if it isn't committed yet (sources are part of the vault). Never push.
 
 ---
 

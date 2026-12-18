@@ -87,7 +87,7 @@ No frontmatter. `## YYYY-MM-DD` headings, newest first. Entries `- **Verb** [Pag
 | `links` | error | A broken link, a link starting with `/`, a link leaving the vault, or a `[[wiki link]]`. Code and HTML comments are skipped. |
 | `filename` | warning | A file or folder name isn't lowercase with hyphens. |
 | `raw-size` | error | A file in `raw/` is over 25 MB. |
-| `raw-non-text` | warning | A file in `raw/` isn't `.md`. Keep a stub; store the original elsewhere. |
+| `raw-non-text` | warning | A file in `raw/` isn't plain text (`.md`, `.txt`, `.vtt`, `.srt`, `.csv`, `.tsv`, `.json`). Keep a stub; store the original elsewhere. |
 | `raw-immutable` | error | With `git: on`: a file in `raw/` was changed or removed, now or in history. |
 | `git` | warning | `git: on`, but the folder isn't a Git repository. |
 | `index-stale` | error | An `index.md` doesn't match what the index script would build. Run it. |

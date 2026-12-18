@@ -37,6 +37,8 @@ TYPES = ("profile", "person", "project", "client", "decision", "source", "refere
 ORIGINS = ("source", "conversation", "derived")
 LOG_VERBS = ("Created", "Updated", "Decided", "Archived", "Moved", "Deleted")
 CARD_SECTIONS = ("Active", "Open decisions", "Overdue or stale", "Recently changed")
+# Plain-text source formats kept in raw/ as they are; anything else gets a .md stub (docs/03 rule 5).
+TEXT_SOURCES = (".md", ".markdown", ".txt", ".vtt", ".srt", ".csv", ".tsv", ".json")
 ROUTER_VALUES = {"review": ("auto", "confirm"), "git": ("off", "on")}
 
 # Every rule the checker can report. Documented in
@@ -403,7 +405,7 @@ def check_raw(root, files, git_on):
             continue
         if target.stat().st_size > MAX_RAW_BYTES:
             yield path, "raw-size", "over 25 MB; keep a short .md stub with a link instead"
-        elif not path.endswith(".md"):
+        elif not path.lower().endswith(TEXT_SOURCES):
             yield path, "raw-non-text", "keep a short .md stub here and the original elsewhere"
     if git_on:
         changes = raw_changes(root)

@@ -79,7 +79,7 @@ What matters most:
 - **`description`**: one sentence, 200 characters or fewer, saying what the page is and why it matters. The folder index is built from it, so write it for someone scanning a list.
 - **`origin`**: how the knowledge got here. `source` if it came from a file in `raw/` or a meeting. `conversation` if the owner told you in a session. `derived` if you put it together only from other pages; then every source must be a `memory/` page. When `sources` mix kinds, decide from the list: `source` if any is in `raw/` or `memory/meetings/`, otherwise `conversation` if any is a `session:`, otherwise `derived`.
 - **`sources`**: one `- resource:` line per place a fact came from: a `raw/` path, a `memory/` page, `session:YYYY-MM-DD` (or `session:<label>-YYYY-MM-DD`), or an `https://` link. Paths are from the vault root and must exist.
-- **`generated`**: the skill that last changed the page (`/save`, `/sync`, …), or `owner` if the owner edited it by hand. `at` is the date and time with its offset. Update it on every meaningful change.
+- **`generated`**: the skill that last changed the page (`/save`, `/sync`, …), or `owner` if the owner edited it by hand. `at` is the date and time with its offset. Update it on every meaningful change. Never guess the time: before writing, get it from the computer with `python3 -c "import datetime; print(datetime.datetime.now().astimezone().isoformat(timespec='seconds'))"` and use that for `generated.at`, ledger rows and log dates.
 - **`next`**: projects only. One line: where it stands and the next step. The card is built from it.
 - **`tags`**: `active` for live work; `archived` for archived pages.
 - **Never write `status`.** It means something else in the format the vault follows.
