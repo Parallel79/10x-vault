@@ -1,174 +1,117 @@
 ---
 name: health-check
-description: "Health check for the AI Chief of Staff's memory. Use this skill whenever the executive says '/health-check', '/lint', asks to 'clean up the wiki', 'check the memory', 'tidy things up', wants to know if the system is healthy, or periodically as maintenance to keep the knowledge base from degrading. Scans memory for gaps, stale files, missing metadata, contradictions, orphaned sources, an index that has grown too large and a stale hot-state card, then reports what needs attention and fixes what it safely can, including rebuilding the folder indexes and the card from the files, checks Open Knowledge Format (OKF) conformance and broken links, and offers to upgrade an older vault one step at a time. Run it weekly or monthly. It is what stops a long-running wiki from rotting over time. (Formerly named /lint. Same behaviour.)"
-version: 2.0.0
-allowed-tools: [Read, Write, Edit, Bash]
+description: "Check that your 10x Vault memory is in good shape, fix what's safe, and ask about the rest. Use whenever someone says '/health-check', '/lint', asks to 'check my memory', 'clean up', 'tidy things up', 'is everything OK', wants to know if the vault is healthy, or periodically as maintenance. Runs the vault checker over every page (format, sources, broken links, the indexes, logs and card), looks for stale projects, contradictions, sources waiting to be filed and meetings without minutes, rebuilds the indexes and card, and offers to bring an older vault up to date one step at a time. Never deletes anything without asking. Run it weekly or monthly."
 ---
 
-# Chief of Staff — Health Check
+# Health check
 
-## What This Skill Does
+Checks the whole vault, fixes what's mechanical and safe, and brings the judgment calls to the owner. Any memory gathers rough edges over time: pages missing a field, projects marked active that are really done, sources dropped in `raw/` and never filed, two pages that quietly disagree. Left alone, they make every summary and answer worse. Keeping it clean is your job, not the owner's.
 
-Runs a health check across the entire memory and reports what it finds. Over time, any knowledge base accumulates rough edges — files missing metadata, projects marked active that are really done, sources dropped in `/data` that never got compiled, two files that quietly contradict each other. Left alone, these degrade the quality of every brief, query, and review.
+Be systematic and honest. Report problems plainly, and keep what you fixed apart from what needs their call. Never make a decision that's theirs.
 
-The health check catches them. The executive runs it periodically — weekly or monthly — to keep the system clean. This is what makes a wiki maintainable where human-maintained wikis fail: the maintenance burden falls on the Chief of Staff, not the executive.
+## Step 1 — Load the rules and check the layout
 
----
+Load the `vault-conventions` skill with the Skill tool. Read `memory.md`.
 
-## Tone and Approach
+- **`layout: "3.0"`**: go on to Step 2.
+- **`layout: "2.2"`**: an AI Chief of Staff vault. The upgrade to 3.0 is described in `references/upgrade-3.0.md`; follow what it says.
+- **No `layout`**: an older AI Chief of Staff vault (pre-2.0 or 2.0). Offer the next step from `references/upgrade-older.md`, and run it only on a yes.
+- **A 10x Brain bundle** (`raw/`, `memory/`, a bundle-wide `memory/index.md` or a `.github/brain/` folder): the import is described in `references/upgrade-3.0.md`; follow what it says.
 
-Be systematic and honest. This is a diagnostic, so report problems plainly — but distinguish between what you fixed automatically and what needs the executive's judgment. Don't make decisions that are theirs to make.
+For any older vault, you can still report obvious problems by reading it as `references/older-layouts.md` (in `vault-conventions`) describes. Don't run the scripts on it; they only understand 3.0.
 
-The output should leave the executive confident the system is healthy, or clear on exactly what needs their attention.
+## Step 2 — Run the checker
 
----
+```
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_check.py" --vault "<vault>" --json
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_index.py" --vault "<vault>" --check --json
+```
 
-## Step 0 — Which Layout Is This?
+The checker reads every page and reports `{severity, file, rule, message}`. The rules and what they mean are in `references/page-format.md` in `vault-conventions`. Group the findings by rule; don't read them out one by one.
 
-Read `layout:` in `memory.md`'s frontmatter:
+If Python isn't available, say once that the automatic check couldn't run, and check by eye instead: every page's frontmatter against the field table, links in the pages you open, every folder has `index.md` and `log.md`, the card's size and date. Keep this light; it's a fallback.
 
-- **`"2.2"`** — the current layout: an OKF v0.2 bundle. Frontmatter uses `type`, `description`, `generated` (`by`, `at`), `sources` as `- resource:` entries, and `next` on projects. Each folder has `index.md` (no frontmatter, `- [Title](./file.md): description` lines) and `log.md` (no frontmatter, newest first, `## YYYY-MM-DD` headings). Files link to each other with relative markdown links.
-- **No `layout`, but `memory.md` has a Folders table and folders have `_index.md`** — layout 2.0: `summary`, `updated`, a free-text project `status`, `_index.md`, history below `<!-- history -->`.
-- **No `layout`, `memory.md` lists files** — pre-2.0.
+## Step 3 — The checks that need judgment
 
-Check the vault against the rules for its own layout. Never convert it silently: upgrades are offered in "Needs your call" (Step 3) and run only on a yes.
+The checker can't see these. Read frontmatter across `memory/` (not every page's body) and the folder logs:
 
----
+- **Stale projects.** Pages tagged `active` whose `generated.at` is more than 30 days old, or whose `next` line names a date that has passed. They may be done, paused or abandoned.
+- **`next` lines that disagree with the page.** A project whose `next` says "waiting on contract" while its Decisions say it was signed.
+- **Contradictions.** Two pages stating different facts (dates, numbers, owners, decisions). Check pages that share people, projects or aliases; you don't need to compare every pair.
+- **Sources waiting.** Files in `raw/` that are neither in `memory/sync-ledger.md` nor in the `sources` of `memory/skipped-sources.md`. Candidates for `/sync`.
+- **Pages with sources that aren't in the ledger.** A `raw/` file named in a page's `sources` but missing from the ledger. Add the ledger row (safe fix).
+- **The card.** Older than 7 days, older than any page, a project on it that isn't active, or an active project missing from it. Rebuild it (safe fix).
+- **Aliases that collide.** The same alias on two pages makes searches ambiguous.
+- **Missing pages.** A person, project or topic named across several pages with no page of its own. Also: names that have a page but aren't linked to it (report a handful, not every case).
+- **Size.** `memory.md` near 6 KB, the starting set (`memory.md`, the card, `about.md`, `priorities.md`) well over 12 KB, any profile page over 2 KB.
 
-## Step 1 — Scan the Vault
+**Meetings** (only if `memory/reference/meetings.md` exists). Do these yourself, not in a background agent, because they may use the meeting tool:
+- The settings: `meeting_tool`, `destination` and `minutes_review` present with allowed values (an old `review` key counts as `minutes_review`), and a real `mapping` when `destination` isn't `markdown`.
+- `memory/meetings-ledger.md` rows whose minutes page is gone, and minutes pages in `memory/meetings/` with no ledger row.
+- If a meeting tool is connected: meetings older than 7 days not in the ledger, skipping titles that match `skip_title_patterns`. Candidates for `/minutes`.
 
-Read `memory.md` (the router) and walk the full memory structure. This is the one skill that reads every file's frontmatter; it doesn't need to read every file's body. Check `/data` against the compiled record. Look for each of the following:
+## Step 4 — Fix what's safe
 
-**Missing or malformed metadata:**
-- Files in `/memory` with no metadata block, or with empty required fields (`title`, and `description` or `summary`)
-- **Layout 2.2:** any file other than `index.md` and `log.md` with no `type` (the one field OKF requires), or a `type` outside profile, person, project, client, decision, source, reference, system; `sources` written as plain strings; a `status` field used as a free-text project line (OKF reserves `status` for draft / stable / deprecated)
-- Inconsistent or missing `tags`
-- Files with no `generated` (or, before 2.2, `updated`)
-- Project files with no `next` line (before 2.2: `status`), or one that contradicts the file's body (says "waiting on contract" when the body logs it as signed)
+Do these without asking, and list them in the report:
 
-**Links:**
-- Markdown links between memory files whose target doesn't exist (resolve each relative link from the file it's in). Report them; don't delete them
-- Files that name a person, project or decision that has its own file, with no link to it (report a handful, not every instance)
+- **Rebuild the indexes** and create any missing `log.md`:
+  `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_index.py" --vault "<vault>"`
+- **Rebuild the card** with the shared procedure, `generated.by: "/health-check"`:
+  `${CLAUDE_PLUGIN_ROOT}/skills/vault-conventions/references/card.md`
+- **Create `memory/sync-ledger.md`** if it's missing, and add missing rows for `raw/` files that pages already cite (time: the citing page's `generated.at`).
+- **Add a ledger row** for a minutes page that has a `source_id` but no row.
+- **Fill a missing `generated`** with `by: owner` and the file's modified time, when everything else on the page is fine.
+- **Add a missing `type`** where the folder makes it obvious (`projects/` → project, ledgers and the card → system).
+- **Add a missing folder row** to the Folders table in `memory.md`.
+- **Fix a broken link** when there's exactly one obvious target (the page was moved to `archive/`, or renamed and the old name is in the log).
 
-**Index and budget (the light-start contract):**
-- `memory.md` over 6 KB, or listing individual files rather than folders (an older layout; see Step 2)
-- A memory folder with no index (`index.md` in 2.2, `_index.md` before), or with no row in the router's Folders table
-- Index lines pointing to files that don't exist, files missing from their folder's index, and lines over 150 characters
-- **Layout 2.2:** an `index.md` or `log.md` with frontmatter (OKF says none, except `okf_version` in `memory/index.md`); a folder with no `log.md`; log entries not grouped under `## YYYY-MM-DD` headings, or not newest first; a `memory/index.md` missing or not listing every folder
-- `memory/profile/about.md` or `style.md` over 2 KB
-- Files carrying their own changelog: in 2.2 any history in a file belongs in the folder's `log.md`; before 2.2, a growing changelog with no `<!-- history -->` line (priorities and workflows above all)
-- The `/start` hot set (router + card + about + style + the top of priorities) well over 12 KB
+Never, without the owner's yes:
+- write or change a project's `next` line, a `description`, or any page content;
+- archive, delete, rename or move a page;
+- resolve a contradiction by picking a side;
+- touch anything in `raw/`;
+- run `/sync` or `/minutes` (offer them).
 
-**Hot-state card (`memory/_state.md`):**
-- Missing, over 2 KB, or `generated.at` (before 2.2: `updated`) more than 7 days ago
-- Older than files it summarises (any project file or goals file modified after the card)
-- Lines that don't trace to a file: a project on the card that isn't tagged `active`, an active project missing from the card, a #1 goal that differs from the current goals file
+After the fixes, run the checker again so the report reflects what's left.
 
-**Stale status:**
-- Files tagged `active` that haven't changed in a long time and may be done or abandoned
-- Projects with no recent activity that should perhaps move to `archived` or `/trash`
+## Step 5 — Report
 
-**Orphaned sources:**
-- Files in `/data` that don't appear in any memory file's `sources` (as a `resource`, or a plain filename in older files) — raw material that was never compiled (these are candidates for `/sync`)
+Short and plain. No rule names or file jargon; say what it means.
 
-**Stale sources (edited since last compile):**
-- Compare each `/data` file's last-modified time (Bash `find`/`stat`) against its `last compiled` time in `memory/sync-ledger.md`. Any file modified after it was compiled is stale: memory may be missing whatever was added. Candidates for `/sync`.
-- Files referenced in `sources` but missing from the ledger are **unverified**, not clean. Flag them for `/sync` too.
-- A filename appearing in `sources` is never, on its own, proof that a source is current.
+> **Memory check · <date>**
+>
+> **Fixed:** <a few lines: indexes rebuilt, card refreshed, 2 ledger rows added… or "Nothing needed fixing.">
+>
+> **Needs your call:** <short, specific questions, one per line>
+> - <Project> hasn't moved since <date>. Still active, or archive it?
+> - <Page A> says the launch is March 3; <Page B> says March 10. Which is right?
+> - 4 files in raw/ haven't been filed yet. Run /sync?
+> - 2 meetings last week have no minutes: <titles>. Run /minutes?
+> - <Page> is missing a next line. Suggest: "<proposed line>". OK to write it?
+> - <n> pages have problems I can't fix safely: <one line each, plain words>.
+>
+> **Overall:** <one line: "Healthy, minor cleanup done", or "A few things need you before your next review.">
 
-**Unindexed initiatives:**
-- Living documents in `/data` (roadmaps, backlogs, plans, trackers) often hold several initiatives under separate headings. For each such heading that names a project, offering, event or initiative, check that a folder index has a line pointing to it. Any that don't are invisible to `/start` and `/query`. Report them by name.
+A clean vault is a valid result: say so and stop.
 
-**Broken lineage:**
-- Memory files whose `sources` point to `/data` files that no longer exist
-- `aliases` that collide across files, which would make `/query` ambiguous
+## Step 6 — Act on the answers
 
-**Meetings (only if `memory/reference/meetings.md` exists):**
-- The config itself: required settings present (`meeting_tool`, `destination`, `review`), values from the allowed lists, and a non-placeholder `mapping` when `destination` isn't `markdown`. A broken config means `/minutes` silently routes nowhere useful.
-- `memory/meetings-ledger.md` rows whose minutes file no longer exists, and minutes files in `/outputs/meetings/` with no ledger row.
-- Minutes files missing frontmatter or a `source_id`.
-- If a meeting tool is connected, meetings older than 7 days that aren't in the ledger — commitments from those meetings are untracked. Candidates for `/minutes`. Skip titles matching `skip_title_patterns`.
-- Memory files whose `sources` point to an `outputs/meetings/` file that doesn't exist (same as broken lineage for `/data`).
+When the owner answers, do it now:
 
-**Contradictions and gaps:**
-- Two memory files that state conflicting facts
-- Topics referenced repeatedly across files but lacking their own entry
-- Router rows or index lines that point to files or folders that don't exist, or files missing from their folder's index
+- **Archive:** move the page to `memory/archive/` (flat), add the `archived` tag, update `generated`, fix every link that pointed to it (search `memory/` for its file name), log **Archived** in both the old folder's and the archive's `log.md`.
+- **Delete** (only if they ask and confirm): if `git: off`, say first that it's permanent. Remove the page, fix or remove links to it, log **Deleted**.
+- **Contradiction:** write the version they confirm, add `session:<today>` to `sources`, log **Updated**.
+- **`next` lines and other edits:** write them, log **Updated**.
+- **`/sync`, `/minutes`, an upgrade:** run that skill or step.
 
----
-
-## Step 2 — Fix What's Safe
-
-Some issues you can fix without asking. Do these automatically and note them in the report:
-
-- Add missing metadata blocks to files that clearly need them, inferring `title` and `description` (`summary` before 2.2) from content. In 2.2, add a missing `type` when the folder makes it obvious (`projects/` → `project`, the card and ledgers → `system`)
-- **Rebuild every folder index from frontmatter.** One line per file, in the layout's format (2.2: `- [Title](./file.md): description`; before: `` `memory/<folder>/<file>.md`: hook ``), 150 characters or fewer, from its `description` or `summary`. This is safe because the frontmatter is the source of truth; the index is derived. Create any missing index (and, in 2.2, any missing `log.md` and `memory/index.md` entry), and add any missing folder row to the router
-- **Rebuild `memory/_state.md`** from the files when it's missing, stale or inaccurate, in the format `/save` uses, with `generated.by: "/health-check"` (before 2.2: `written_by`). Safe for the same reason: the card is derived
-- Add a missing `generated` (`by: "executive"`, `at:` the file's last-modified time), or `updated` before 2.2
-- Keep `memory.md` a router: if it has grown file-by-file lines, move each line into its folder's index (nothing is lost; it changes place) and leave only the folder rows, the "Where to look" table and the system files. If the vault is an older one that still lists files throughout, don't convert it silently: offer the conversion in "Needs your call"
-
-- Fix obvious tag inconsistencies
-- Flag orphaned and stale `/data` sources for sync (don't auto-process them — that's `/sync`'s job, and the executive may want to review first)
-- Add a one-line pointer in the right folder's index for any unindexed initiative found in a `/data` living document (pointer only; the detail stays where it is)
-- Create `memory/sync-ledger.md` if it's missing (empty table), so the next `/sync` can start recording
-- Add a ledger row for any minutes file that has a `source_id` but no row (the minutes exist; the ledger just missed them)
-
-Do **not** automatically:
-- Write a project's `next` (or `status`) line, or move history out of a file: both change what the file says. Propose the edit instead
-- Upgrade the vault's layout, rename fields or files, or reshape `sources`. Offer it (Step 3)
-- Move anything to `/trash` or change `active` to `archived` — status is the executive's call
-- Resolve contradictions by picking a winner — surface them instead
-- Delete anything, ever
-
----
-
-## Step 3 — Report
-
-Give the executive a clean health report:
-
----
-
-**Memory health check · [date]**
-
-**Fixed automatically:**
-What you cleaned up without needing input. Keep it brief — a few lines. If nothing needed fixing, say the system is clean.
-
-**Needs your call:**
-The things only the executive can decide:
-- Projects that look done but are still marked active — archive them?
-- Contradictions between files — which is correct?
-- Orphaned or stale sources in /data — run /sync to process them? (name the files and, for stale ones, when they were last edited vs. compiled)
-- Meetings older than a week with no minutes — run `/minutes` on them? (name them)
-- Meeting settings that look broken — fix now? (name the setting)
-- Project files missing a `next` (or `status`) line — here's a proposed line for each, OK to write?
-- Broken links — fix the ones with an obvious target, and list the rest?
-- **An upgrade, one step at a time** (offer only the next step for this vault, say what it changes and that nothing is deleted):
-  - **Pre-2.0 → 2.0:** `memory.md` still lists every file. Convert it to the router and folder indexes? (say how much smaller the start would get)
-  - **2.0 → 2.2 (Open Knowledge Format):** rename `_index.md` to `index.md` and rewrite them as links; add a `log.md` to each folder and move each file's `<!-- history -->` section into it (dated lines, newest first); add `memory/index.md`; in every file, add `type`, rename `summary` → `description`, `updated` → `generated` (`by: "executive"` unless known, `at:` that date), a project's `status` → `next`, and plain `sources` → `- resource:` entries; set `layout: "2.2"` and `okf_version: "0.2"` in `memory.md`. Also offer to add `references/memory-file-format.md` to the vault's `CLAUDE.md` as its "Memory File Format" section, replacing the old one. Show a count of files affected before asking.
-  - In 2.2, files still in older fields (written by hand or by another tool): convert them? (name them)
-Each as a short, specific question.
-
-**Overall:**
-One line on the state of the system. "Healthy, minor cleanup done" or "A few things need your attention before the next review."
-
----
-
-## Step 4 — Act on Decisions
-
-If the executive answers the open questions — yes archive that, this file is the correct one, go ahead and sync — act on those decisions now. Update files, move things to `/trash` with a note, or trigger `/sync` as needed. Then rebuild the affected folder indexes and the card to reflect the final state.
-
-**Running an upgrade.** Work folder by folder. Rename with `mv` (or `git mv` if the vault is its own Git repo), never by deleting and recreating. Move history; don't summarise it away: each dated entry below a `<!-- history -->` line becomes a log line under its date, and the marker line is removed once the file is empty below it. Keep every unknown frontmatter field as it is. Set `layout` in `memory.md` last, only when every folder is done, so a half-finished upgrade still reads as the old layout. Then rerun Step 1 on the result and report what's left.
-
----
+Then rebuild the indexes, rebuild the card, run the checker on what you changed, and, if `git: on`, commit once: `health-check: <summary>`. Never push.
 
 ## Reminders
 
-- Fix the safe things silently; surface the judgment calls. Never make a status or deletion decision that belongs to the executive.
-- Orphaned and stale sources are a `/sync` job — flag them, don't process them here. Undebriefed meetings are a `/minutes` job — same rule.
-- "Referenced in `sources`" is not the same as "current." Check modified times against the ledger.
-- Contradictions get surfaced, never silently resolved. The executive knows which version is true.
-- Trash is not delete. When the executive approves removal, move to `/trash` with a note — never hard-delete.
-- The folder indexes and the card are derived. Rebuild them freely. The files and their frontmatter are the truth.
-- Upgrades are offered one step at a time and run only on a yes. The vault's `layout` line changes last.
-- The budgets exist so `/start` stays light as the vault grows. Report the hot-set size in the Overall line.
-- A clean report is a valid outcome. If the system is healthy, say so and stop.
+- The checker finds the mechanical problems; you bring judgment to the rest.
+- Fix the safe things; ask about everything else. Status, content, archiving and deleting are the owner's call.
+- Sources waiting are a `/sync` job; meetings without minutes are a `/minutes` job. Offer, don't run.
+- Contradictions are surfaced, never resolved by you.
+- Archive, don't delete. Never touch `raw/`.
+- Indexes and the card are rebuilt freely; the pages are the truth.
+- A clean report is a valid result.
