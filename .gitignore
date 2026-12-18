@@ -12,3 +12,6 @@ dist/
 
 # Update requirements and implementation plans
 updates/
+__pycache__/
+*.pyc
+.DS_Store
