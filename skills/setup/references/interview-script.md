@@ -24,6 +24,8 @@ Never add a second question, a preamble, or a recap of their previous answer, be
 
 ## The opening (sent before any file is read)
 
+The same text is in the skill's Step 0, so it can be sent before this file is opened. Keep the two in step.
+
 > Let's set up your memory. Everything you tell me goes into a folder on your computer, so I remember it next time and you never have to explain it twice.
 >
 > Five short questions, about ten minutes. Rough answers are fine, you can skip anything or change it later, and typing or dictating both work. If we've started before, I'll pick up where we left off.

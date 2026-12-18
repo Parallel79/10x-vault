@@ -88,6 +88,8 @@ System files (the card, ledgers, setup progress, settings) are `type: system`. T
 
 File and folder names are lowercase with hyphens: `website-relaunch.md`.
 
+When a page talks about a person, use their name or "they" unless their pronouns are stated somewhere you can point to. Never guess from a name.
+
 ## The rules
 
 1. **`raw/` is never edited.** Add new files only. Never edit, rename or delete one. A new version of a document is a new file. A document the owner keeps working on is a page in `memory/`, not a source.

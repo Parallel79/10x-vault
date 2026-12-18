@@ -27,7 +27,17 @@ Built from watching non-technical people go through an earlier version. They sta
 
 ## Step 0 — Open (before touching any file)
 
-Send the opening from the interview script as your very first reply. Don't read, list or check any file first. A fast first reply matters more than a tailored one. Then wait for them to say they're ready.
+Send this as your very first reply, as written (translated if they write in another language). Don't read, list or check any file first, not even the interview script. A fast first reply matters more than a tailored one.
+
+> Let's set up your memory. Everything you tell me goes into a folder on your computer, so I remember it next time and you never have to explain it twice.
+>
+> Five short questions, about ten minutes. Rough answers are fine, you can skip anything or change it later, and typing or dictating both work. If we've started before, I'll pick up where we left off.
+>
+> Please leave out passwords, account numbers and anything confidential.
+>
+> Ready?
+
+Then wait for them to say they're ready.
 
 ## Step 1 — Get set up (after "Ready")
 
@@ -37,8 +47,8 @@ Now do the file work, quietly.
 
 2. **Find the folder.** The vault is the current working folder.
    - **`memory.md` exists with `layout: "3.0"`**: the vault is already there. Read `memory/profile/setup-progress.md` if it exists:
-     - `status: in progress`: ask "We stopped at question [n]. Continue, or start over?" Continue picks up at `next_question` with the answers so far. Start over resets to Question 1.
-     - `status: complete`: offer to update one part (wording in the script). Ask only that question, then rewrite only the page it feeds (Step 4). Skip the close; confirm what changed in one line.
+     - `progress: in progress`: ask "We stopped at question [n]. Continue, or start over?" Continue picks up at `next_question` with the answers so far. Start over resets to Question 1.
+     - `progress: complete`: offer to update one part (wording in the script). Ask only that question, then rewrite only the page it feeds (Step 4). Skip the close; confirm what changed in one line.
      - No progress file: treat it as a fresh setup in an existing vault.
    - **`memory.md` exists with any other layout, or none**: this is an older memory folder. Don't create anything beside it. Say in one line that it's already set up in an older format and `/health-check` can bring it up to date, then stop.
    - **No `memory.md`**: create the vault (next point).
@@ -64,7 +74,7 @@ Now do the file work, quietly.
    generated:
      by: "/setup"
      at: "<now, ISO 8601 with offset>"
-   status: in progress
+   progress: in progress
    next_question: 1
    ---
 
@@ -107,7 +117,7 @@ Close with the recap from the script.
 
 ## Step 3 — Write the profile
 
-Write once, after the recap is confirmed. Write in the third person, using the owner's actual words. Every page gets:
+Write once, after the recap is confirmed. Write in the third person, using the owner's actual words. Use their name or "they"; never guess pronouns. Use the ones they gave, if they did. Every page gets:
 
 ```yaml
 type: profile
@@ -142,7 +152,7 @@ Content is current state only, in short lines. Priorities are numbered with the 
    ```
 
    Fix any error in these files before going on. If Python isn't available, check the pages by eye against `vault-conventions` and carry on.
-4. **Progress.** Set `status: complete` in the progress file.
+4. **Progress.** Set `progress: complete` in the progress file.
 
 Meeting tools and where to-dos live are not asked here; `/minutes` asks on first use. Local history is not set up here; the close mentions it once.
 
