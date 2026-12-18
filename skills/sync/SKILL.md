@@ -9,12 +9,10 @@ Finds every source in `raw/` that hasn't been compiled into memory yet, and comp
 
 This is maintenance, so be systematic. Work through the backlog and report at the end. The synthesis still matters: volume is no excuse for shallow reading.
 
-## Step 1 — Load the rules and the procedure
+## Step 1 — Load the rules
 
-1. Load the `vault-conventions` skill with the Skill tool.
-2. Read the shared procedure for compiling a source:
-   `${CLAUDE_PLUGIN_ROOT}/skills/vault-conventions/references/compiling.md`
-3. Read `memory.md` for `layout` and `review`. If `layout` isn't `"3.0"`, follow `references/older-layouts.md` in `vault-conventions` instead, and mention `/health-check` once.
+1. Load the `vault-conventions` skill with the Skill tool. (The agent reads the compiling procedure itself. Read it only if you'll compile without the agent, or in an older vault: `${CLAUDE_PLUGIN_ROOT}/skills/vault-conventions/references/compiling.md`.)
+2. Read `memory.md` for `layout` and `review`. If `layout` isn't `"3.0"`, follow `references/older-layouts.md` in `vault-conventions` instead, and mention `/health-check` once.
 
 ## Step 2 — Find what's waiting
 
@@ -29,27 +27,31 @@ Files in `raw/` never change, so a source is waiting if, and only if, it isn't r
 
 If the list is long (more than about 20 files), say how many there are and that you'll work oldest first, then go ahead. If the owner wants only some of them, do those.
 
-## Step 3 — Compile, oldest first
+## Step 3 — Compile (the source-compiler agent)
 
-For each waiting source, follow the procedure from "Is it a source at all?" to "Record it in the ledgers". The source is already in `raw/`, so skip writing it again, except for a stub when it's a non-text file.
+Reading a stack of sources is heavy, so an agent does it and hands back a short report. The sources stay out of this conversation.
 
-- **Oldest first**, so memory reflects the order things happened.
-- **Related sources together.** Three articles on one topic, a report and its follow-up: read them as a set and write one coherent picture, not three separate entries. This is where a batch beats one at a time.
-- **Update the ledger after each source**, so an interrupted sync can pick up where it stopped.
-- **Meeting transcripts:** don't compile. Add them to `memory/skipped-sources.md` with "handed to /minutes" and list them in the report.
-- **Can't process a file** (unreadable, unclear what it is): leave it waiting, and list it in the report with the reason.
-- In `review: confirm`, show the planned page changes for each source (one line each) and wait for a yes before writing.
+Spawn the `10x-vault:source-compiler` agent. Give it:
+- the vault's absolute path;
+- the waiting files from Step 2, oldest first;
+- anything the owner said about them ("the brief is for Harbor");
+- the mode:
+  - **`review: auto`:** `mode: write`.
+  - **`review: confirm`:** first `mode: plan`. Show the owner the planned changes, one line per page, and wait. Then spawn it again with `mode: write` and the approved plan, including anything they changed or dropped.
 
-Work one source at a time; pages and ledgers are shared, so never compile two sources in parallel.
+It works oldest first, one source at a time, related sources together. It writes pages, ledger rows (after each source) and log lines, skips meeting transcripts, and runs the index and check scripts on what it wrote. It doesn't commit or touch the card.
 
-## Step 4 — Index and check
+**If agents aren't available** (no Agent tool here, or the agent can't be found, as in an ordinary claude.ai chat), read `${CLAUDE_PLUGIN_ROOT}/agents/source-compiler.md` and do its job yourself, one source at a time, then carry on.
+
+## Step 4 — Check its work, then commit
+
+Treat the report as a claim to verify, cheaply:
 
 ```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_index.py" --vault "<vault>"
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_check.py" --vault "<vault>" --paths <every page, log and ledger you wrote>
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_check.py" --vault "<vault>" --paths <the files it lists as written>
 ```
 
-Fix any error in your files. If Python isn't available, check by eye and say once that the automatic check couldn't run.
+If errors remain in its files, fix them. If Python isn't available, say once that the automatic check couldn't run.
 
 If `git: on`, commit once: `sync: <n> sources`. Never push.
 
@@ -65,6 +67,7 @@ If a project's state moved, add: "The card will catch up at your next /save."
 
 - A source is waiting only if it's not in the ledger or the skipped list. Files in `raw/` never change.
 - Oldest first. Related sources together.
+- The agent does the reading and writing; you check its files, commit and report.
 - Update the ledger after every source, not at the end.
 - Contradictions are reported, never quietly overwritten.
 - Nothing waiting is a valid result. Say so and stop.
