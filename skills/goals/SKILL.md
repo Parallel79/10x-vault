@@ -9,7 +9,7 @@ allowed-tools: [Read, Write, Edit, Bash]
 
 Sets the year's targets as OKRs (a few objectives, each measured by two to four key results) and each week's goals, tied back to them. The week is where the year gets done; linking the two keeps the week honest.
 
-It's optional. A vault that never uses it has no goals folder. Without it, `/start` and `/review` fall back to `memory/profile/goals.md` or the priorities page.
+It's optional. A vault that never uses it has no goals folder. Without it, `/start` falls back to `memory/profile/goals.md` or the priorities page.
 
 The owner talks to you; the `goal-setter` agent writes the pages once they've agreed what goes in them.
 

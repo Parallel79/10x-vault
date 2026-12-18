@@ -9,7 +9,7 @@ allowed-tools: [Read, Write, Edit, Bash]
 
 Gives the vault's assistant a persona: a role, a name, how much to push back, and how to write. The Chief of Staff is built in; the owner can also make their own (a coach, a general counsel, an editor). The persona lives in one marked section of the vault's `CLAUDE.md`, so it can be replaced or removed without touching anything else.
 
-With a persona, `/start` opens with the full brief in its voice, `/review` runs the weekly review, and `/recenter` keeps it in character. Without one, the vault works fine: neutral summaries, no review.
+With a persona, `/start` opens with the full brief in its voice, and `/recenter` keeps it in character. Without one, the vault works fine, with neutral summaries.
 
 The exact wording of every question, its why-line and examples is in `references/interview-script.md`. Read it before Step 2 and follow it. The persona templates are `references/chief-of-staff.md` and `references/custom-persona.md`.
 
@@ -115,7 +115,7 @@ Write once, after the recap is confirmed.
    ---
    type: goals
    title: "Goals"
-   description: "<First name>'s goals for the next year or so, in plain words. The weekly goals and reviews tie back to these."
+   description: "<First name>'s goals for the next year or so, in plain words. The weekly goals tie back to these."
    tags: [active]
    origin: conversation
    sources:
@@ -135,7 +135,7 @@ Write once, after the recap is confirmed.
 
 6. **Logs.** In `memory/profile/log.md`, under today's date: **Created** (or **Updated**) lines for the style page, the goals page and the wishlist if touched.
 
-7. **The card.** Rebuild it with the persona sections (This week, Review), following:
+7. **The card.** Rebuild it with the persona section (This week), following:
 
    `${CLAUDE_PLUGIN_ROOT}/skills/vault-conventions/references/card.md`
 
@@ -171,7 +171,7 @@ Then send the close from the script, in the new voice.
 
 3. Set `persona: none` in `memory.md`.
 4. Archive `memory/profile/style.md` the way `vault-conventions` says: move it to `memory/archive/style.md` (add a number if that name is taken), tag it `archived`, update `generated`, fix every link to it (in pages and logs), and log **Archived** in both the profile log and the archive log.
-5. Leave `memory/profile/goals.md`, `memory/profile/wishlist.md` and `memory/reviews/` alone. They're the owner's, not the persona's.
+5. Leave `memory/profile/goals.md`, `memory/profile/wishlist.md` and `memory/reviews/` (reviews from an older version) alone. They're the owner's, not the persona's.
 6. Rebuild the card without the persona sections, then index, check and commit (`persona-setup: removed <Name>`) as in Step 3.
 7. Confirm in one line, in a neutral voice: the persona is gone, and memory, goals and the saved-for-later list are unchanged.
 

@@ -30,7 +30,7 @@ A vault is a folder on the owner's computer that remembers what they tell you, w
     └── (every folder) index.md (built) and log.md (written by skills)
 ```
 
-Some folders appear only when a skill first needs them: `memory/meetings/` (minutes), `memory/reviews/` (persona reviews), `memory/goals/` (the goals skill). Never create one of these for any other reason.
+Some folders appear only when a skill first needs them: `memory/meetings/` (minutes), `memory/goals/` (the goals skill). Never create one of these for any other reason. `memory/reviews/` exists only in vaults upgraded from AI Chief of Staff: weekly reviews kept as history, `type: review`.
 
 ## Find the vault and its layout
 

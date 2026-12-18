@@ -1,6 +1,6 @@
 # Rebuilding the card
 
-`memory/_state.md` is the card: a short summary of what matters right now, read first by `/start`. It's rebuilt by `save`, `review`, `minutes` and `health-check`, always the same way.
+`memory/_state.md` is the card: a short summary of what matters right now, read first by `/start`. It's rebuilt by `save`, `minutes`, `goals`, `persona-setup` and `health-check`, always the same way.
 
 ## Rules
 
@@ -38,14 +38,11 @@ generated:
 - <YYYY-MM-DD>: <what changed>, [<Page>](./<folder>/<page>.md)
 ```
 
-With a persona (`persona` in `memory.md` isn't `none`), add these two sections above **Active**:
+With a persona (`persona` in `memory.md` isn't `none`), add this section above **Active**:
 
 ```markdown
 ## This week
 - #1 goal: <goal> (<Done | On track | At risk | No evidence>). Others: <n of m on track; at risk: name>.
-
-## Review
-- Last review: <YYYY-MM-DD> (<N> days ago<, overdue>)
 ```
 
 ## Where each line comes from
@@ -55,6 +52,5 @@ With a persona (`persona` in `memory.md` isn't `none`), add these two sections a
 - **Overdue or stale:** dates in pages that have passed (a `next` line's deadline, an open follow-up in `memory/reference/follow-ups.md`), and active projects whose `generated.at` is more than 14 days old.
 - **Recently changed:** the newest 3 to 5 lines across the folders' `log.md` files from the last 7 days, shortened.
 - **This week** (persona only): goals from `memory/goals/` (the newest weekly page within 7 days), else `memory/profile/goals.md`, else the top of `memory/profile/priorities.md`. Status from what the pages show; if nothing shows progress, it's "No evidence".
-- **Review** (persona only): the date of the newest page in `memory/reviews/`, or "none yet". Overdue after about 10 days.
 
 Links on the card are relative to `memory/` (the card lives there): `./projects/launch.md`.

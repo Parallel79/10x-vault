@@ -89,7 +89,6 @@ Open in the persona's voice (its section in `CLAUDE.md`, and `memory/profile/sty
 **This week's goals** (only if goals were found): the #1 goal and its status, then the rest as a count ("2 of 3 on track, 1 at risk: <goal>"). If none were set this week, say so and suggest setting them.
 
 **On my radar:** two to four items that need attention: stalled work, open loops, decisions not yet made, anything that came up more than once. Include, one line each and only when they apply:
-- the review is overdue: the card's Review line, or the newest page in `memory/reviews/`, is more than about 10 days old (skip for a new vault);
 - meetings not yet turned into minutes;
 - follow-ups due, overdue or waiting too long.
 If nothing needs flagging, say so; don't pad.
@@ -121,5 +120,5 @@ When the session winds down, say once: "Before you go, type /save and I'll write
 - Read the starting set, open from it, then fetch only what the conversation names.
 - The card is a cache: trust it when current, fall back when not, never write it here.
 - No persona: neutral and short. With a persona: its voice and the full brief.
-- Notice meetings, follow-ups and an overdue review in one line each; never process them here.
+- Notice meetings and follow-ups in one line each; never process them here.
 - A new vault isn't a failure. It's day one.

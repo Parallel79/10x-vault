@@ -40,11 +40,10 @@ While you talk, everything is live but temporary. When you say `/save` (or "save
 | `/query` | Answers a question from your memory and says which pages it used |
 | `/minutes` | Turns a meeting (a transcript, notes, or a quick debrief) into minutes, action items and memory updates |
 | `/health-check` | Checks the memory is in good shape, fixes what's safe, asks about the rest |
-| `/undo` | Puts things back the way they were before a change (needs history, see below) |
+| `/undo-change` | Puts things back the way they were before a change (needs history, see below) |
 | `/git-setup` | Optional: keeps a history of every change on your computer |
 | `/goals` | Optional: the year's targets and each week's goals |
 | `/persona-setup` | Optional: gives your assistant a role, a name and a way of working with you |
-| `/review` | With an assistant: a weekly review of how the week went and what's next |
 | `/recenter` | With an assistant: brings it back in character if it starts to sound generic |
 
 You don't have to remember the names. Saying "save this", "what do we know about the website relaunch?" or "write up my call with Sam" works too.
@@ -70,7 +69,7 @@ Two rules keep it trustworthy. Sources in `raw/` are never edited, so you can al
 
 ## An assistant on top
 
-`/persona-setup` asks six short questions and gives your assistant a role, a name, a tone and a way of working. Pick the Chief of Staff, or describe your own: a coach, a general counsel, a sales partner. It adds `/review` and `/recenter`. You can change or remove it any time, and your memory stays as it is.
+`/persona-setup` asks six short questions and gives your assistant a role, a name, a tone and a way of working. Pick the Chief of Staff, or describe your own: a coach, a general counsel, a sales partner. It adds `/recenter`, which brings it back in character if it starts to sound generic. You can change or remove it any time, and your memory stays as it is.
 
 ## Meetings
 
@@ -78,7 +77,7 @@ Two rules keep it trustworthy. Sources in `raw/` are never edited, so you can al
 
 ## History and undo
 
-`/git-setup` keeps a history of every change on your computer, using Git. Nothing is uploaded anywhere. With history on, `/undo` can take back any single change: a save, a sync, a set of minutes. Without it, 10xVault still works; you just can't undo.
+`/git-setup` keeps a history of every change on your computer, using Git. Nothing is uploaded anywhere. With history on, `/undo-change` (or just "undo that") can take back any single change: a save, a sync, a set of minutes. Without it, 10xVault still works; you just can't undo.
 
 ## Keeping it healthy
 

@@ -73,7 +73,7 @@ In each folder you changed, add one line per meaningful change to `log.md`, unde
 - **Created** [Robin Diaz](./robin-diaz.md): new client contact (/save)
 ```
 
-Verbs: Created, Updated, Decided, Archived, Moved, Deleted. Not for typo fixes. `/review` reads the week from these lines: a change that isn't logged is one the review won't see.
+Verbs: Created, Updated, Decided, Archived, Moved, Deleted. Not for typo fixes. `/start`, `/goals` and `/health-check` read what changed from these lines: a change that isn't logged is one they won't see.
 
 A new top-level folder also needs a row in the Folders table of `memory.md`. Nothing else in `memory.md` changes.
 

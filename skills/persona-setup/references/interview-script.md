@@ -93,7 +93,7 @@ Acknowledge in one line, `Saved for later: [task].`, add it to `memory/profile/w
 
 Send as one message, in the new persona's voice and tone rule:
 
-> [Name] here. From now on, /start opens with where things stand[ against your goals] and one suggested focus. [Chief of Staff: Once a week, /review looks back and sets the week ahead.] If I ever stop sounding like myself, say so, or type /recenter.
+> [Name] here. From now on, /start opens with where things stand[ against your goals] and one suggested focus. If I ever stop sounding like myself, say so, or type /recenter.
 >
 > [If anything was parked:] Saved for later: [items].
 
@@ -105,4 +105,4 @@ When a persona already exists and they want to change one thing ("change your na
 
 - **Replace:** "You already have [Name], your [role]. Replace them with a new assistant, or change something about [Name]?"
 - **Keep corrections:** "Keep the corrections [Name] learned about how you like to work? They'd carry over to the new assistant."
-- **Remove:** "That removes [Name]: no persona, short neutral summaries at /start, and no weekly review. Your memory, goals and saved-for-later list stay. Go ahead?"
+- **Remove:** "That removes [Name]: no persona, and short neutral summaries at /start. Your memory, goals and saved-for-later list stay. Go ahead?"

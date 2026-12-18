@@ -8,7 +8,7 @@ allowed-tools: [Read, Write, Edit, Bash]
 
 ## What this skill does
 
-Turns the owner's vault into a local Git repository. From then on, every skill that writes to the vault ends with one commit: a dated version of what the vault knew and when. That's what makes `/undo` possible, and it lets the checker confirm that nothing in `raw/` was ever changed.
+Turns the owner's vault into a local Git repository. From then on, every skill that writes to the vault ends with one commit: a dated version of what the vault knew and when. That's what makes `/undo-change` possible, and it lets the checker confirm that nothing in `raw/` was ever changed.
 
 It's optional. Nothing else in the vault depends on it. Without it, a deletion is permanent.
 
@@ -31,7 +31,7 @@ Load the `vault-conventions` skill with the Skill tool if it isn't loaded. Read 
 In three or four sentences:
 
 - **Without history (what you have now):** simple, nothing to learn. If something gets overwritten or deleted, it's gone.
-- **With history:** every change is kept as a version, so `/undo` can put things back. It's kept in a hidden folder on this computer.
+- **With history:** every change is kept as a version, so `/undo-change` can put things back. It's kept in a hidden folder on this computer.
 - **It works wherever the vault is,** including iCloud Drive, OneDrive, Dropbox or Google Drive. In a synced folder the history is kept in a folder outside it, so the sync service never touches it. Your files stay where they are.
 - **Nothing leaves this computer.** No upload, no account.
 
@@ -78,7 +78,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/vault_check.py" --vault "<vault>" --paths
 
 ## Step 4 — Confirm
 
-Two lines: history is on and kept on this computer (say where if it's outside the vault), and from now on every change is a version that `/undo` can put back.
+Two lines: history is on and kept on this computer (say where if it's outside the vault), and from now on every change is a version that `/undo-change` can put back.
 
 ---
 
