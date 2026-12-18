@@ -2,7 +2,7 @@
 
 The exact wording for every message the owner reads during `persona-setup`. Adapt it to the person and their language, but keep the shape: one question, one why-line, example answers, three sentences or fewer.
 
-Questions are numbered so "We stopped at question 3" means the same thing everywhere. The Chief of Staff has six; a persona of their own has six too (the role question replaces the goals question).
+Six questions either way, numbered so "We stopped at question 3" means the same thing everywhere. Questions 1 to 5 are the same for every assistant. Question 6 is goals for the Chief of Staff, and what the role should do for them for an assistant of their own.
 
 ---
 
@@ -25,8 +25,8 @@ The last question adds `Last one.`
 - **Ask:** "Do you want a Chief of Staff, or a different kind of assistant?"
 - **Why:** "So I know what role to play."
 - **Examples:** "a Chief of Staff / a coach / a general counsel, or something else"
-- Chief of Staff: use `chief-of-staff.md`; the goals question is Question 6.
-- Anything else: use `custom-persona.md`. If the role is vague ("a helper"), ask once: "What would that person do for you, in a sentence?" The role question replaces the goals question, so Question 6 is skipped and Question 5 gets `Last one.`
+- Chief of Staff: use `chief-of-staff.md`. Question 6 is goals.
+- Anything else: use `custom-persona.md`. Question 6 is the role question.
 
 ## Question 2: day-to-day help
 
@@ -62,7 +62,7 @@ Turn the answer into a concrete rule with a limit, never just an adjective:
 - **Examples:** "a name / just 'Chief of Staff' / decide later" (for other roles, the role instead of "Chief of Staff")
 - "Later" is a complete answer. Use the role name until they choose.
 
-## Question 6: goals (Chief of Staff only)
+## Question 6 (Chief of Staff): goals
 
 - **Ask:** "What are you aiming for over the next year or so, in two or three goals?"
 - **Why:** "So I can tie each week back to something bigger."
@@ -70,13 +70,20 @@ Turn the answer into a concrete rule with a limit, never just an adjective:
 - Add `Last one.`
 - If they say their priorities already cover it, write the goals page from their priorities page and say so in the recap.
 
+## Question 6 (their own assistant): the role
+
+- **Ask:** "What should a good [role] do for you?"
+- **Why:** "So I play the part the way you picture it."
+- **Examples:** adapt to the role. A coach: "ask hard questions / hold me to what I said / help me think out loud". A general counsel: "spot risk in contracts / tell me how worried to be / say when I need a real lawyer".
+- Add `Last one.`
+
 ---
 
 ## Recap
 
-> Here's what I've got: [role]; help with [help areas, a few words]; [doer / thinking partner / both]; [information style]; call me [name][; goals: [goals, a few words]]. Anything to change?
+> Here's what I've got: [role]; help with [help areas, a few words]; [doer / thinking partner / both]; [information style]; call me [name][; goals: [goals, a few words]]. Is that right?
 
-One line of content, then the question. If they change something, update it and move on without a second recap.
+One line of content, then the question. A plain "yes" means it's right: write it. If they change something, update it and move on without a second recap.
 
 ## Parking a specific task
 

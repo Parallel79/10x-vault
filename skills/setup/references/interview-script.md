@@ -69,9 +69,9 @@ This is the one message allowed to run longer than three sentences. Send it as w
 - Add `Last one.`
 
 ### Recap
-> Here's what I've got: [role, organisation]; priorities: [1], [2], [3]; [one-line week]; [n] key people. Anything to change?
+> Here's what I've got: [role, organisation]; priorities: [1], [2], [3]; [one-line week]; [n] key people. Is that right?
 
-One line of content, then the question. If they change something, update it and move on without a second recap.
+One line of content, then the question. A plain "yes" means it's right: write it. If they change something, update it and move on without a second recap.
 
 ---
 
