@@ -1,0 +1,7 @@
+# Written by /git-setup. Files listed here are left out of this folder's local history.
+
+# Mac and editor clutter
+.DS_Store
+._*
+.obsidian/workspace*.json
+.obsidian/cache

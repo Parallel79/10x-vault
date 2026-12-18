@@ -98,8 +98,8 @@ A clean vault is a valid result: say so and stop.
 
 When the owner answers, do it now:
 
-- **Archive:** move the page to `memory/archive/` (flat), add the `archived` tag, update `generated`, fix every link that pointed to it (search `memory/` for its file name), log **Archived** in both the old folder's and the archive's `log.md`.
-- **Delete** (only if they ask and confirm): if `git: off`, say first that it's permanent. Remove the page, fix or remove links to it, log **Deleted**.
+- **Archive:** move the page to `memory/archive/` (flat), add the `archived` tag, update `generated`, fix every link that pointed to it, in pages and in logs (search `memory/` for its file name), log **Archived** in both the old folder's and the archive's `log.md`.
+- **Delete** (only if they ask and confirm): if `git: off`, say first that it's permanent. Remove the page. Fix or remove every link to it, in pages and in logs (in a log line, keep the words and drop the link). Log **Deleted**.
 - **Contradiction:** write the version they confirm, add `session:<today>` to `sources`, log **Updated**.
 - **`next` lines and other edits:** write them, log **Updated**.
 - **`/sync`, `/minutes`, an upgrade:** run that skill or step.
