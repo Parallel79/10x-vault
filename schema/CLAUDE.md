@@ -76,6 +76,7 @@ The full rules are in the vault-conventions skill. After writing, the skill runs
 8. **Links are relative**: `[Website relaunch](../projects/website-relaunch.md)`. Link people, projects and decisions that have their own page.
 9. **Check `review` in `memory.md`.** `auto`: write, then say what changed. `confirm`: show each change and wait for a yes. Anything sent to another app (a task tool, a CRM) always waits for a yes.
 10. **Write back what matters.** Decisions, changed priorities and new facts go into memory before the session ends. Never ask the owner to repeat something that's already here.
+11. **Keep replies short**: 5 lines or fewer unless the owner asks for more, bottom line first. A persona's Tone section, if there is one, takes over.
 
 ## Skills
 
