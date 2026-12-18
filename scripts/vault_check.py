@@ -39,6 +39,14 @@ LOG_VERBS = ("Created", "Updated", "Decided", "Archived", "Moved", "Deleted")
 CARD_SECTIONS = ("Active", "Open decisions", "Overdue or stale", "Recently changed")
 ROUTER_VALUES = {"review": ("auto", "confirm"), "git": ("off", "on")}
 
+# Every rule the checker can report. Documented in
+# skills/vault-conventions/references/page-format.md (a test keeps them in step).
+RULES = ("layout", "router", "frontmatter", "type", "type-unknown", "title", "description",
+         "sources", "origin", "generated", "aliases", "tags", "status", "next", "archive-tag",
+         "links", "filename", "raw-size", "raw-non-text", "raw-immutable", "git",
+         "index-stale", "index-missing", "log-missing", "index-shape", "log-shape", "card",
+         "card-sections", "old-folder")
+
 # Rules whose problems are warnings even in a touched file.
 WARN_RULES = {"filename", "type-unknown", "next", "raw-non-text", "log-shape",
               "card-sections", "archive-tag", "git"}
@@ -416,6 +424,8 @@ def _clean(path):
 
 
 def finding(severity, path, rule, message):
+    if rule not in RULES:
+        raise CheckError(f"internal: unknown rule {rule}")
     return {"severity": severity, "file": path, "rule": rule, "message": one_line(message)}
 
 
