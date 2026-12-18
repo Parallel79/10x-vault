@@ -1,5 +1,3 @@
-# Log: reference
+# Log: Reference
 
-<!-- OKF log: no frontmatter. Newest first. One "## YYYY-MM-DD" heading per day, one line per meaningful change:
-- **Updated** [Title](./file.md): what changed (/save)
-Verbs: Created, Updated, Decided, Archived, Moved. History lives here, not in the files. -->
+<!-- Newest first. One "## YYYY-MM-DD" heading per day. One line per change: - **Updated** [Page](./page.md): what changed (/skill). Verbs: Created, Updated, Decided, Archived, Moved, Deleted. -->

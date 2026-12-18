@@ -1,23 +1,19 @@
 ---
 type: system
-title: "Hot-state card"
-description: "Compiled snapshot of what matters right now. Derived from memory files, never authoritative. Read first by /start."
+title: "Card"
+description: "What matters right now: active work, open decisions, overdue items, recent changes. Rebuilt from the pages."
 tags: [system]
 generated:
-  by: ""
-  at: ""
+  by: "/setup"
+  at: "2026-01-01T00:00:00+00:00"
 ---
 
-<!-- Cap: 2 KB, about 15 lines. Every line comes from a file. Rewritten whole, never appended. Contains nothing pulled from live connectors. -->
+<!-- 2 KB at most. Every line comes from a page. Rewritten whole, never appended. Nothing from live connectors. -->
 
-## This week
-- #1 goal: none set
-
-## Active projects
+## Active
 
 ## Open decisions
 
 ## Overdue or stale
 
-## Review
-- Last review: none yet
+## Recently changed
