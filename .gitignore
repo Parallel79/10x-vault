@@ -1,17 +1,5 @@
-# macOS
 .DS_Store
-
-# Local Claude settings
 .claude/
-
-# Private client documents
-*.docx
-
-# Build artifacts (populated separately)
 dist/
-
-# Update requirements and implementation plans
-updates/
 __pycache__/
 *.pyc
-.DS_Store

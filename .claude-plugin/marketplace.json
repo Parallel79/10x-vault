@@ -9,8 +9,8 @@
     {
       "name": "10x-vault",
       "source": "./",
-      "description": "Turns a folder on your computer into a memory your AI keeps for you. Sources go in as they arrived, knowledge is compiled into a readable wiki, and it stays true over time. Optional assistant persona, such as a Chief of Staff.",
-      "version": "1.0.0-alpha.1",
+      "description": "Turns a folder on your computer into a memory your AI keeps for you. Sources go in as they arrived, what you learn is written up as readable pages, and it stays true over time. Optional assistant persona, such as a Chief of Staff.",
+      "version": "1.0.0",
       "author": {
         "name": "Parallel79"
       },

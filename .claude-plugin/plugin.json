@@ -1,22 +1,30 @@
 {
   "name": "10x-vault",
-  "version": "1.0.0-alpha.1",
-  "description": "Turns a folder on your computer into a memory your AI keeps for you. Sources go in as they arrived, knowledge is compiled into a readable wiki, and it stays true over time. Optional assistant persona, such as a Chief of Staff.",
+  "displayName": "10xVault",
+  "version": "1.0.0",
+  "description": "Turns a folder on your computer into a memory your AI keeps for you. Sources go in as they arrived, what you learn is written up as readable pages, and it stays true over time. Optional assistant persona, such as a Chief of Staff.",
   "author": {
     "name": "Parallel79",
     "email": "support@parallel79.com"
   },
-  "homepage": "https://parallel79.com",
+  "homepage": "https://parallel79.com/10x-vault",
   "repository": "https://github.com/Parallel79/10x-vault",
+  "documentationUrl": "https://github.com/Parallel79/10x-vault#readme",
+  "supportUrl": "https://parallel79.com/10x-vault/support",
+  "privacyPolicyUrl": "https://parallel79.com/10x-vault/privacy",
   "license": "MIT",
   "keywords": [
     "memory",
-    "knowledge-management",
+    "knowledge-base",
     "second-brain",
     "wiki",
-    "personal-knowledge-base",
     "pkm",
+    "notes",
+    "meeting-minutes",
     "chief-of-staff",
     "productivity"
-  ]
+  ],
+  "network": {
+    "hosts": []
+  }
 }
